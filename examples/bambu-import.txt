@@ -1,0 +1,15 @@
+[2026-11-13 17:46:42.096865] [0x00007f8b94cb1b40] [trace]   Initializing StaticPrintConfigs
+[sunday.stl]
+size_x = 52.674122
+size_y = 52.001072
+size_z = 96.180534
+min_x = -26.337061
+min_y = -26.000536
+min_z = 0.000000
+max_x = 26.337061
+max_y = 26.000536
+max_z = 96.180534
+number_of_facets = 47356
+manifold = yes
+number_of_parts =  1
+volume = 63132.097656

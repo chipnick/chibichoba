@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Chibi reference study</title>
+    <style>
+      body {
+        margin: 0;
+        background: #e6e2d8;
+        font: 14px sans-serif;
+      }
+      canvas {
+        display: block;
+      }
+      #views {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        display: flex;
+        gap: 10px;
+      }
+      button {
+        padding: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="views">
+      <button id="front">Front</button><button id="side">Side</button
+      ><button id="back">Back</button><button id="threequarter">3/4</button
+      ><span id="status">Loading reference</span>
+    </div>
+    <script type="module">
+      import * as T from "/node_modules/three/build/three.module.js";
+      import { STLLoader } from "/node_modules/three/examples/jsm/loaders/STLLoader.js";
+      import { OrbitControls } from "/node_modules/three/examples/jsm/controls/OrbitControls.js";
+      const r = new T.WebGLRenderer({ antialias: true });
+      r.setSize(innerWidth, innerHeight);
+      r.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+      r.shadowMap.enabled = true;
+      r.toneMapping = T.ACESFilmicToneMapping;
+      r.toneMappingExposure = 1.15;
+      document.body.append(r.domElement);
+      const scene = new T.Scene();
+      scene.background = new T.Color("#e6e2d8");
+      const camera = new T.PerspectiveCamera(
+        30,
+        innerWidth / innerHeight,
+        0.1,
+        1000,
+      );
+      camera.up.set(0, 0, 1);
+      const controls = new OrbitControls(camera, r.domElement);
+      controls.target.set(0, 0, 50);
+      scene.add(new T.AmbientLight("#fff5e4", 1.9));
+      for (const [position, intensity] of [
+        [[60, -90, 140], 3],
+        [[-70, 40, 100], 2],
+      ]) {
+        const l = new T.DirectionalLight("#ffffff", intensity);
+        l.position.set(...position);
+        scene.add(l);
+      }
+      const g = await new STLLoader().loadAsync("/.reference/reference.stl");
+      g.computeBoundingBox();
+      const b = g.boundingBox;
+      g.translate(-(b.min.x + b.max.x) / 2, -(b.min.y + b.max.y) / 2, -b.min.z);
+      g.computeVertexNormals();
+      scene.add(
+        new T.Mesh(
+          g,
+          new T.MeshStandardMaterial({ color: "#b4aaa0", roughness: 0.78 }),
+        ),
+      );
+      const points = {
+        front: [0, -230, 85],
+        side: [230, 0, 75],
+        back: [0, 230, 85],
+        threequarter: [145, -200, 90],
+      };
+      function view(id) {
+        camera.position.set(...points[id]);
+        camera.lookAt(0, 0, 50);
+        controls.update();
+      }
+      for (const id of Object.keys(points))
+        document.getElementById(id).onclick = () => view(id);
+      view("threequarter");
+      document.getElementById("status").textContent =
+        `${g.attributes.position.count / 3} triangles · ${JSON.stringify(b.getSize(new T.Vector3()).toArray())}`;
+      function frame() {
+        requestAnimationFrame(frame);
+        controls.update();
+        r.render(scene, camera);
+      }
+      frame();
+      addEventListener("resize", () => {
+        camera.aspect = innerWidth / innerHeight;
+        camera.updateProjectionMatrix();
+        r.setSize(innerWidth, innerHeight);
+      });
+    </script>
+  </body>
+</html>

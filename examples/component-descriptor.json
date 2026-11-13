@@ -1,0 +1,51 @@
+{
+  "id": "custom-bob",
+  "category": "Hair",
+  "name": "Studio Bob",
+  "version": "1.0.0",
+  "attachment": {
+    "socket": "HAIR_SOCKET",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ]
+  },
+  "compatibility": {
+    "headScalable": true,
+    "referenceHead": {
+      "width": 40,
+      "height": 42,
+      "depth": 34
+    },
+    "referenceBody": {
+      "height": 26,
+      "shoulderWidth": 22,
+      "torsoWidth": 20,
+      "armLength": 19
+    },
+    "selector": "bob",
+    "conflicts": []
+  },
+  "materials": [
+    {
+      "slot": "hair",
+      "name": "hair",
+      "colors": [
+        "#49342e",
+        "#c1945f",
+        "#b5b4b1"
+      ]
+    }
+  ],
+  "preset": {
+    "id": "custom-studio-bob",
+    "name": "Studio Bob",
+    "description": "Imported sculpted bob component"
+  }
+}

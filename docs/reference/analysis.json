@@ -1,0 +1,17 @@
+{
+  "sha256": "f998c9fa36013236343c19f67a4959a141908f55b447c0c0010a9ff2649088a7",
+  "triangles": 581120,
+  "vertices": 290555,
+  "dimensions": [41.73838806152344, 42.263322830200195, 100],
+  "positionWeldedGroups": [
+    {
+      "triangles": 581120,
+      "volume": 52156.77893948137,
+      "min": [-20.895692825317383, -21.05889892578125, 0],
+      "max": [20.842695236206055, 21.204423904418945, 100]
+    }
+  ],
+  "positionWeldToleranceMM": 1e-5,
+  "bambuReportedParts": 2,
+  "bambuManifold": true
+}

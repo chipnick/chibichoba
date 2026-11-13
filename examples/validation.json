@@ -1,0 +1,20 @@
+{
+  "valid": true,
+  "triangles": 47356,
+  "invalid": 0,
+  "degenerate": 0,
+  "openEdges": 0,
+  "orientationErrors": 0,
+  "components": 1,
+  "dimensions": {
+    "width": 52.67412185668945,
+    "depth": 52.00107192993164,
+    "height": 96.18053436279297
+  },
+  "volume": 63131.84019164863,
+  "errors": [],
+  "warnings": [
+    "Thickness is a design heuristic, not a complete wall-thickness analysis. Hair tips, curl relief and small garment details require slicer review; minimum feature strength is not certified.",
+    "Overhangs (chin, hair, hands) may require slicer supports. Inspect in your slicer."
+  ]
+}

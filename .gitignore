@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.local
+*.tsbuildinfo
+
+.reference/
+reference-viewer.html
+
+silhouette-study.html

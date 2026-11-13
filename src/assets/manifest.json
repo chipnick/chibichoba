@@ -1,0 +1,800 @@
+{
+  "version": 1,
+  "components": [
+    {
+      "id": "hair-short-straight",
+      "category": "Hair",
+      "name": "short straight",
+      "version": "1.0.0",
+      "thumbnail": "live",
+      "preview": {
+        "url": "/components/hair-short-straight.glb",
+        "sha256": "4f84ffbf029580912c487db9af517ed365f773f5f557de82b10123a3b7c0c5af"
+      },
+      "production": {
+        "url": "/components/hair-short-straight.meshbin",
+        "sha256": "76815fa192355e2ec5ab0f93a0f902f31cf63cc3f85601ff7355e81ab873bebc",
+        "format": "chibi-mesh-v1",
+        "validated": true,
+        "report": {
+          "triangles": 11478,
+          "components": 1,
+          "volume": 19810.503354437013
+        }
+      },
+      "attachment": {
+        "socket": "HAIR_SOCKET",
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "compatibility": {
+        "headScalable": true,
+        "referenceHead": {
+          "width": 40,
+          "height": 42,
+          "depth": 34
+        },
+        "referenceBody": {
+          "height": 26,
+          "shoulderWidth": 22,
+          "torsoWidth": 20,
+          "armLength": 19
+        },
+        "selector": "short straight",
+        "conflicts": []
+      },
+      "materials": [
+        {
+          "slot": "hair",
+          "name": "hair",
+          "colors": ["#49342e", "#c1945f", "#b5b4b1"]
+        }
+      ],
+      "attachmentPoints": {},
+      "source": {
+        "kind": "authored",
+        "description": "Original art-directed closed ribbon and draped-surface sculpture; no supplied reference triangles used."
+      }
+    },
+    {
+      "id": "hair-short-messy",
+      "category": "Hair",
+      "name": "short messy",
+      "version": "1.0.0",
+      "thumbnail": "live",
+      "preview": {
+        "url": "/components/hair-short-messy.glb",
+        "sha256": "52b349aec7cd6c6218a0a572a88184483da6c7db0d302689d4c60781716669d4"
+      },
+      "production": {
+        "url": "/components/hair-short-messy.meshbin",
+        "sha256": "96cbc5899b1f6ffac817c6744d8c4f3692288350c9c1ed4508d4756fc388c215",
+        "format": "chibi-mesh-v1",
+        "validated": true,
+        "report": {
+          "triangles": 12836,
+          "components": 1,
+          "volume": 23558.76652937488
+        }
+      },
+      "attachment": {
+        "socket": "HAIR_SOCKET",
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "compatibility": {
+        "headScalable": true,
+        "referenceHead": {
+          "width": 40,
+          "height": 42,
+          "depth": 34
+        },
+        "referenceBody": {
+          "height": 26,
+          "shoulderWidth": 22,
+          "torsoWidth": 20,
+          "armLength": 19
+        },
+        "selector": "short messy",
+        "conflicts": []
+      },
+      "materials": [
+        {
+          "slot": "hair",
+          "name": "hair",
+          "colors": ["#49342e", "#c1945f", "#b5b4b1"]
+        }
+      ],
+      "attachmentPoints": {},
+      "source": {
+        "kind": "authored",
+        "description": "Original art-directed closed ribbon and draped-surface sculpture; no supplied reference triangles used."
+      }
+    },
+    {
+      "id": "hair-short-wavy",
+      "category": "Hair",
+      "name": "short wavy",
+      "version": "1.0.0",
+      "thumbnail": "live",
+      "preview": {
+        "url": "/components/hair-short-wavy.glb",
+        "sha256": "ece1a97fda0e35e5d727705d7d546691791a6c6895a31f6de76b1dba4e8747ad"
+      },
+      "production": {
+        "url": "/components/hair-short-wavy.meshbin",
+        "sha256": "bec2d1b9ef818e1ed3c606058e30161c72a774a9cae3fc16003cd4f0b2b7f0d5",
+        "format": "chibi-mesh-v1",
+        "validated": true,
+        "report": {
+          "triangles": 16702,
+          "components": 1,
+          "volume": 30291.79038651099
+        }
+      },
+      "attachment": {
+        "socket": "HAIR_SOCKET",
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "compatibility": {
+        "headScalable": true,
+        "referenceHead": {
+          "width": 40,
+          "height": 42,
+          "depth": 34
+        },
+        "referenceBody": {
+          "height": 26,
+          "shoulderWidth": 22,
+          "torsoWidth": 20,
+          "armLength": 19
+        },
+        "selector": "short wavy",
+        "conflicts": []
+      },
+      "materials": [
+        {
+          "slot": "hair",
+          "name": "hair",
+          "colors": ["#49342e", "#c1945f", "#b5b4b1"]
+        }
+      ],
+      "attachmentPoints": {},
+      "source": {
+        "kind": "authored",
+        "description": "Original art-directed closed ribbon and draped-surface sculpture; no supplied reference triangles used."
+      }
+    },
+    {
+      "id": "hair-long-straight",
+      "category": "Hair",
+      "name": "long straight",
+      "version": "1.0.0",
+      "thumbnail": "live",
+      "preview": {
+        "url": "/components/hair-long-straight.glb",
+        "sha256": "e8854a5099626a8632f22a9fd564d791500ed12fb6bf2da76f378bae33be5037"
+      },
+      "production": {
+        "url": "/components/hair-long-straight.meshbin",
+        "sha256": "7def3d0eb6120747452bcf7511328b1493d4bcf65bb46d6dcc7f6b2a441ea41d",
+        "format": "chibi-mesh-v1",
+        "validated": true,
+        "report": {
+          "triangles": 16630,
+          "components": 1,
+          "volume": 36151.4581516573
+        }
+      },
+      "attachment": {
+        "socket": "HAIR_SOCKET",
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "compatibility": {
+        "headScalable": true,
+        "referenceHead": {
+          "width": 40,
+          "height": 42,
+          "depth": 34
+        },
+        "referenceBody": {
+          "height": 26,
+          "shoulderWidth": 22,
+          "torsoWidth": 20,
+          "armLength": 19
+        },
+        "selector": "long straight",
+        "conflicts": []
+      },
+      "materials": [
+        {
+          "slot": "hair",
+          "name": "hair",
+          "colors": ["#49342e", "#c1945f", "#b5b4b1"]
+        }
+      ],
+      "attachmentPoints": {},
+      "source": {
+        "kind": "authored",
+        "description": "Original art-directed closed ribbon and draped-surface sculpture; no supplied reference triangles used."
+      }
+    },
+    {
+      "id": "hair-curly",
+      "category": "Hair",
+      "name": "curly",
+      "version": "1.0.0",
+      "thumbnail": "live",
+      "preview": {
+        "url": "/components/hair-curly.glb",
+        "sha256": "465b7a54a52a178ffe078a69e0037da8b08ad1d8573bb9d0f3e15920a27551fb"
+      },
+      "production": {
+        "url": "/components/hair-curly.meshbin",
+        "sha256": "d45939b58bbe187f143afd53a1af241cf356e086522d63b0a92676c3f004da9d",
+        "format": "chibi-mesh-v1",
+        "validated": true,
+        "report": {
+          "triangles": 21802,
+          "components": 1,
+          "volume": 37634.82780564742
+        }
+      },
+      "attachment": {
+        "socket": "HAIR_SOCKET",
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "compatibility": {
+        "headScalable": true,
+        "referenceHead": {
+          "width": 40,
+          "height": 42,
+          "depth": 34
+        },
+        "referenceBody": {
+          "height": 26,
+          "shoulderWidth": 22,
+          "torsoWidth": 20,
+          "armLength": 19
+        },
+        "selector": "curly",
+        "conflicts": []
+      },
+      "materials": [
+        {
+          "slot": "hair",
+          "name": "hair",
+          "colors": ["#49342e", "#c1945f", "#b5b4b1"]
+        }
+      ],
+      "attachmentPoints": {},
+      "source": {
+        "kind": "authored",
+        "description": "Original art-directed closed ribbon and draped-surface sculpture; no supplied reference triangles used."
+      }
+    },
+    {
+      "id": "hair-bob",
+      "category": "Hair",
+      "name": "bob",
+      "version": "1.0.0",
+      "thumbnail": "live",
+      "preview": {
+        "url": "/components/hair-bob.glb",
+        "sha256": "a74812c69d2c4102aeac8ad612f4925b228b98533bc37e3ef22f42f82a70661e"
+      },
+      "production": {
+        "url": "/components/hair-bob.meshbin",
+        "sha256": "582ffa32383a53bfc29e2feac9f7e6ad272fbddda97385e8ecbcbb4f0e5d82ed",
+        "format": "chibi-mesh-v1",
+        "validated": true,
+        "report": {
+          "triangles": 15634,
+          "components": 1,
+          "volume": 31859.11005520361
+        }
+      },
+      "attachment": {
+        "socket": "HAIR_SOCKET",
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "compatibility": {
+        "headScalable": true,
+        "referenceHead": {
+          "width": 40,
+          "height": 42,
+          "depth": 34
+        },
+        "referenceBody": {
+          "height": 26,
+          "shoulderWidth": 22,
+          "torsoWidth": 20,
+          "armLength": 19
+        },
+        "selector": "bob",
+        "conflicts": []
+      },
+      "materials": [
+        {
+          "slot": "hair",
+          "name": "hair",
+          "colors": ["#49342e", "#c1945f", "#b5b4b1"]
+        }
+      ],
+      "attachmentPoints": {},
+      "source": {
+        "kind": "authored",
+        "description": "Original art-directed closed ribbon and draped-surface sculpture; no supplied reference triangles used."
+      }
+    },
+    {
+      "id": "hair-ponytail",
+      "category": "Hair",
+      "name": "ponytail",
+      "version": "1.0.0",
+      "thumbnail": "live",
+      "preview": {
+        "url": "/components/hair-ponytail.glb",
+        "sha256": "53decf941371211504ad0b07ca7ec2a0c79f7bcb70f228334276b9363a639136"
+      },
+      "production": {
+        "url": "/components/hair-ponytail.meshbin",
+        "sha256": "729e7afc0e2524e0884e8566260c490640388041da44f9ed1d2fff2a00ef6753",
+        "format": "chibi-mesh-v1",
+        "validated": true,
+        "report": {
+          "triangles": 11492,
+          "components": 1,
+          "volume": 24192.185735008443
+        }
+      },
+      "attachment": {
+        "socket": "HAIR_SOCKET",
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "compatibility": {
+        "headScalable": true,
+        "referenceHead": {
+          "width": 40,
+          "height": 42,
+          "depth": 34
+        },
+        "referenceBody": {
+          "height": 26,
+          "shoulderWidth": 22,
+          "torsoWidth": 20,
+          "armLength": 19
+        },
+        "selector": "ponytail",
+        "conflicts": []
+      },
+      "materials": [
+        {
+          "slot": "hair",
+          "name": "hair",
+          "colors": ["#49342e", "#c1945f", "#b5b4b1"]
+        }
+      ],
+      "attachmentPoints": {},
+      "source": {
+        "kind": "authored",
+        "description": "Original art-directed closed ribbon and draped-surface sculpture; no supplied reference triangles used."
+      }
+    },
+    {
+      "id": "hair-side-parted",
+      "category": "Hair",
+      "name": "side parted",
+      "version": "1.0.0",
+      "thumbnail": "live",
+      "preview": {
+        "url": "/components/hair-side-parted.glb",
+        "sha256": "974ff93491d3dd04fd234e71711fc06c567f0d111363c64f5c75626951c755a7"
+      },
+      "production": {
+        "url": "/components/hair-side-parted.meshbin",
+        "sha256": "c111c65390744bd2ba96981e76c1c78081eb8f346b46834da92f82d4002f0ce5",
+        "format": "chibi-mesh-v1",
+        "validated": true,
+        "report": {
+          "triangles": 10700,
+          "components": 1,
+          "volume": 22541.791768356616
+        }
+      },
+      "attachment": {
+        "socket": "HAIR_SOCKET",
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "compatibility": {
+        "headScalable": true,
+        "referenceHead": {
+          "width": 40,
+          "height": 42,
+          "depth": 34
+        },
+        "referenceBody": {
+          "height": 26,
+          "shoulderWidth": 22,
+          "torsoWidth": 20,
+          "armLength": 19
+        },
+        "selector": "side parted",
+        "conflicts": []
+      },
+      "materials": [
+        {
+          "slot": "hair",
+          "name": "hair",
+          "colors": ["#49342e", "#c1945f", "#b5b4b1"]
+        }
+      ],
+      "attachmentPoints": {},
+      "source": {
+        "kind": "authored",
+        "description": "Original art-directed closed ribbon and draped-surface sculpture; no supplied reference triangles used."
+      }
+    },
+    {
+      "id": "hair-layered",
+      "category": "Hair",
+      "name": "layered",
+      "version": "1.0.0",
+      "thumbnail": "live",
+      "preview": {
+        "url": "/components/hair-layered.glb",
+        "sha256": "e54e02c0e5a88d8111d63a6292ac388b065660a907845947787fe0178fbc814d"
+      },
+      "production": {
+        "url": "/components/hair-layered.meshbin",
+        "sha256": "cc583cdea3d4bf535da93730ff353debf4d100a23066d09d8a83e39b9a9ad16c",
+        "format": "chibi-mesh-v1",
+        "validated": true,
+        "report": {
+          "triangles": 20176,
+          "components": 1,
+          "volume": 27285.94967622922
+        }
+      },
+      "attachment": {
+        "socket": "HAIR_SOCKET",
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "compatibility": {
+        "headScalable": true,
+        "referenceHead": {
+          "width": 40,
+          "height": 42,
+          "depth": 34
+        },
+        "referenceBody": {
+          "height": 26,
+          "shoulderWidth": 22,
+          "torsoWidth": 20,
+          "armLength": 19
+        },
+        "selector": "layered",
+        "conflicts": []
+      },
+      "materials": [
+        {
+          "slot": "hair",
+          "name": "hair",
+          "colors": ["#49342e", "#c1945f", "#b5b4b1"]
+        }
+      ],
+      "attachmentPoints": {},
+      "source": {
+        "kind": "authored",
+        "description": "Original art-directed closed ribbon and draped-surface sculpture; no supplied reference triangles used."
+      }
+    },
+    {
+      "id": "top-hoodie",
+      "category": "Clothing",
+      "name": "hoodie",
+      "version": "1.0.0",
+      "thumbnail": "live",
+      "preview": {
+        "url": "/components/top-hoodie.glb",
+        "sha256": "f3c8db190d912b08de1ace02b45afc80779a9cf5cdddf2920cd3945064dbf28e"
+      },
+      "production": {
+        "url": "/components/top-hoodie.meshbin",
+        "sha256": "fe58aecbf5fad13f74f49ebe57c265f5b239c4588e16c76c105159b157f45fae",
+        "format": "chibi-mesh-v1",
+        "validated": true,
+        "report": {
+          "triangles": 9196,
+          "components": 1,
+          "volume": 9938.663180349184
+        }
+      },
+      "attachment": {
+        "socket": "WAIST_SOCKET",
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "compatibility": {
+        "headScalable": false,
+        "referenceHead": {
+          "width": 40,
+          "height": 42,
+          "depth": 34
+        },
+        "referenceBody": {
+          "height": 26,
+          "shoulderWidth": 22,
+          "torsoWidth": 20,
+          "armLength": 19
+        },
+        "selector": "hoodie",
+        "conflicts": []
+      },
+      "materials": [
+        {
+          "slot": "fabric",
+          "name": "fabric",
+          "colors": ["#82927d", "#eee6d5", "#c2856b"]
+        },
+        {
+          "slot": "trim",
+          "name": "trim",
+          "colors": ["#82927d", "#eee6d5", "#c2856b"]
+        }
+      ],
+      "attachmentPoints": {},
+      "source": {
+        "kind": "authored",
+        "description": "Original art-directed closed ribbon and draped-surface sculpture; no supplied reference triangles used."
+      }
+    },
+    {
+      "id": "top-t-shirt",
+      "category": "Clothing",
+      "name": "t-shirt",
+      "version": "1.0.0",
+      "thumbnail": "live",
+      "preview": {
+        "url": "/components/top-t-shirt.glb",
+        "sha256": "e274d1f51045265ff392631bec6807890ccace15821c6c74045a926daea31200"
+      },
+      "production": {
+        "url": "/components/top-t-shirt.meshbin",
+        "sha256": "61250176c8672bda775d151a268db10352d9627ba284fae0b7f1dd7df7aaccf4",
+        "format": "chibi-mesh-v1",
+        "validated": true,
+        "report": {
+          "triangles": 4714,
+          "components": 1,
+          "volume": 5896.144304557894
+        }
+      },
+      "attachment": {
+        "socket": "WAIST_SOCKET",
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "compatibility": {
+        "headScalable": false,
+        "referenceHead": {
+          "width": 40,
+          "height": 42,
+          "depth": 34
+        },
+        "referenceBody": {
+          "height": 26,
+          "shoulderWidth": 22,
+          "torsoWidth": 20,
+          "armLength": 19
+        },
+        "selector": "t-shirt",
+        "conflicts": []
+      },
+      "materials": [
+        {
+          "slot": "fabric",
+          "name": "fabric",
+          "colors": ["#82927d", "#eee6d5", "#c2856b"]
+        },
+        {
+          "slot": "trim",
+          "name": "trim",
+          "colors": ["#82927d", "#eee6d5", "#c2856b"]
+        }
+      ],
+      "attachmentPoints": {},
+      "source": {
+        "kind": "authored",
+        "description": "Original art-directed closed ribbon and draped-surface sculpture; no supplied reference triangles used."
+      }
+    },
+    {
+      "id": "top-jacket",
+      "category": "Clothing",
+      "name": "jacket",
+      "version": "1.0.0",
+      "thumbnail": "live",
+      "preview": {
+        "url": "/components/top-jacket.glb",
+        "sha256": "088d65140cda67d9bf9d91298a344c5ee22ab985343d8c3f5d9ed944ada9058e"
+      },
+      "production": {
+        "url": "/components/top-jacket.meshbin",
+        "sha256": "4e9146a1c921659936906ce131081155e820f6f8828d9f240146bddfbdc94ea0",
+        "format": "chibi-mesh-v1",
+        "validated": true,
+        "report": {
+          "triangles": 6716,
+          "components": 1,
+          "volume": 8463.459948765481
+        }
+      },
+      "attachment": {
+        "socket": "WAIST_SOCKET",
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "compatibility": {
+        "headScalable": false,
+        "referenceHead": {
+          "width": 40,
+          "height": 42,
+          "depth": 34
+        },
+        "referenceBody": {
+          "height": 26,
+          "shoulderWidth": 22,
+          "torsoWidth": 20,
+          "armLength": 19
+        },
+        "selector": "jacket",
+        "conflicts": []
+      },
+      "materials": [
+        {
+          "slot": "fabric",
+          "name": "fabric",
+          "colors": ["#82927d", "#eee6d5", "#c2856b"]
+        },
+        {
+          "slot": "trim",
+          "name": "trim",
+          "colors": ["#82927d", "#eee6d5", "#c2856b"]
+        }
+      ],
+      "attachmentPoints": {},
+      "source": {
+        "kind": "authored",
+        "description": "Original art-directed closed ribbon and draped-surface sculpture; no supplied reference triangles used."
+      }
+    },
+    {
+      "id": "top-sweater",
+      "category": "Clothing",
+      "name": "sweater",
+      "version": "1.0.0",
+      "thumbnail": "live",
+      "preview": {
+        "url": "/components/top-sweater.glb",
+        "sha256": "4caf559bac46505934151d428c29332768ff853270e6836412262b132860d0ad"
+      },
+      "production": {
+        "url": "/components/top-sweater.meshbin",
+        "sha256": "701cfee0f344684aa5c9d46b8666b7f8e0b81fbbbcbeac3b34fc8814962d2a62",
+        "format": "chibi-mesh-v1",
+        "validated": true,
+        "report": {
+          "triangles": 6568,
+          "components": 1,
+          "volume": 8687.21893706562
+        }
+      },
+      "attachment": {
+        "socket": "WAIST_SOCKET",
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "compatibility": {
+        "headScalable": false,
+        "referenceHead": {
+          "width": 40,
+          "height": 42,
+          "depth": 34
+        },
+        "referenceBody": {
+          "height": 26,
+          "shoulderWidth": 22,
+          "torsoWidth": 20,
+          "armLength": 19
+        },
+        "selector": "sweater",
+        "conflicts": []
+      },
+      "materials": [
+        {
+          "slot": "fabric",
+          "name": "fabric",
+          "colors": ["#82927d", "#eee6d5", "#c2856b"]
+        },
+        {
+          "slot": "trim",
+          "name": "trim",
+          "colors": ["#82927d", "#eee6d5", "#c2856b"]
+        }
+      ],
+      "attachmentPoints": {},
+      "source": {
+        "kind": "authored",
+        "description": "Original art-directed closed ribbon and draped-surface sculpture; no supplied reference triangles used."
+      }
+    },
+    {
+      "id": "top-shirt",
+      "category": "Clothing",
+      "name": "shirt",
+      "version": "1.0.0",
+      "thumbnail": "live",
+      "preview": {
+        "url": "/components/top-shirt.glb",
+        "sha256": "6e7558038f94686725b49dbd234aa3b0de92098f1882d724dd6b0060c8f6e87f"
+      },
+      "production": {
+        "url": "/components/top-shirt.meshbin",
+        "sha256": "ee6ec4d5be1cac7bd9171b9ac5a6d8e967d54741ca3bbe45eb9da5ae4334144c",
+        "format": "chibi-mesh-v1",
+        "validated": true,
+        "report": {
+          "triangles": 9396,
+          "components": 1,
+          "volume": 7168.686147689109
+        }
+      },
+      "attachment": {
+        "socket": "WAIST_SOCKET",
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "compatibility": {
+        "headScalable": false,
+        "referenceHead": {
+          "width": 40,
+          "height": 42,
+          "depth": 34
+        },
+        "referenceBody": {
+          "height": 26,
+          "shoulderWidth": 22,
+          "torsoWidth": 20,
+          "armLength": 19
+        },
+        "selector": "shirt",
+        "conflicts": []
+      },
+      "materials": [
+        {
+          "slot": "fabric",
+          "name": "fabric",
+          "colors": ["#82927d", "#eee6d5", "#c2856b"]
+        },
+        {
+          "slot": "trim",
+          "name": "trim",
+          "colors": ["#82927d", "#eee6d5", "#c2856b"]
+        }
+      ],
+      "attachmentPoints": {},
+      "source": {
+        "kind": "authored",
+        "description": "Original art-directed closed ribbon and draped-surface sculpture; no supplied reference triangles used."
+      }
+    }
+  ]
+}

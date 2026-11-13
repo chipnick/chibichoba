@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Hair silhouette audit</title>
+    <style>
+      body {
+        margin: 0;
+        background: #f4f1e9;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="sheet" width="1200" height="1200"></canvas>
+    <script type="module">
+      import * as T from "three";
+      import { defaults } from "/src/types/config.ts";
+      import { generateHair } from "/src/geometry/hair/index.ts";
+      const styles = [
+        "short straight",
+        "short messy",
+        "short wavy",
+        "side parted",
+        "curly",
+        "bob",
+        "long straight",
+        "ponytail",
+        "layered",
+      ];
+      const sheet = document.getElementById("sheet"),
+        ctx = sheet.getContext("2d");
+      ctx.fillStyle = "#f4f1e9";
+      ctx.fillRect(0, 0, 1200, 1200);
+      const r = new T.WebGLRenderer({
+        antialias: true,
+        preserveDrawingBuffer: true,
+      });
+      r.setSize(400, 345);
+      const camera = new T.OrthographicCamera(-37, 37, 32, -32, 0.1, 500);
+      camera.up.set(0, 0, 1);
+      camera.position.set(65, -140, 18);
+      camera.lookAt(0, 0, 0);
+      for (let i = 0; i < styles.length; i++) {
+        const c = structuredClone(defaults);
+        c.hair.style = styles[i];
+        const scene = new T.Scene();
+        scene.background = new T.Color("#f4f1e9");
+        const parts = generateHair({ config: c, z: 0, q: "export" });
+        const mat = new T.MeshBasicMaterial({ color: "#29352b" });
+        for (const p of parts) scene.add(new T.Mesh(p.geometry, mat));
+        r.render(scene, camera);
+        const x = (i % 3) * 400,
+          y = Math.floor(i / 3) * 400;
+        ctx.drawImage(r.domElement, x, y);
+        ctx.fillStyle = "#46573e";
+        ctx.font = "18px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(styles[i], x + 200, y + 375);
+        parts.forEach((p) => p.geometry.dispose());
+        mat.dispose();
+      }
+      r.dispose();
+      document.title = "Hair silhouettes ready";
+    </script>
+  </body>
+</html>
