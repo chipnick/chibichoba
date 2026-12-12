@@ -1,0 +1,50 @@
+{
+ "classic-chibi-ears": {
+  "triangles": 59282,
+  "face_samples": 7291,
+  "dev_p95": 0.0019,
+  "dev_max": 0.0049
+ },
+ "classic-chibi-plain": {
+  "triangles": 58330,
+  "face_samples": 8008,
+  "dev_p95": 0.0021,
+  "dev_max": 0.0049
+ },
+ "gentle-oval-ears": {
+  "triangles": 61932,
+  "face_samples": 7628,
+  "dev_p95": 0.0021,
+  "dev_max": 0.0047
+ },
+ "gentle-oval-plain": {
+  "triangles": 60978,
+  "face_samples": 8230,
+  "dev_p95": 0.0023,
+  "dev_max": 0.0055
+ },
+ "heart-shaped-ears": {
+  "triangles": 66272,
+  "face_samples": 7979,
+  "dev_p95": 0.002,
+  "dev_max": 0.0044
+ },
+ "heart-shaped-plain": {
+  "triangles": 65346,
+  "face_samples": 8939,
+  "dev_p95": 0.0021,
+  "dev_max": 0.0051
+ },
+ "soft-round-ears": {
+  "triangles": 69418,
+  "face_samples": 8398,
+  "dev_p95": 0.002,
+  "dev_max": 0.0047
+ },
+ "soft-round-plain": {
+  "triangles": 68422,
+  "face_samples": 9067,
+  "dev_p95": 0.0021,
+  "dev_max": 0.0047
+ }
+}
