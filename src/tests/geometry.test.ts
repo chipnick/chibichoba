@@ -38,8 +38,10 @@ const clone = () => structuredClone(defaults);
 describe("procedural engine", () => {
   it("all generators return finite nonempty geometry", () => {
     const config = clone(),
-      q = "preview" as const,
-      z = levels(config).headZ;
+      q = "preview" as const;
+    // Relaxed pose so arms and hands are generated (pocket poses hide them).
+    config.clothing.style = "t-shirt";
+    const z = levels(config).headZ;
     const p = { config, q, z };
     const sets = [
       generateHead({ head: config.head, z, skin: config.face.skinColor, q }),

@@ -1,0 +1,45 @@
+{
+  "id": "extra-scarf-bomber-classic-chibi",
+  "category": "Extras",
+  "name": "scarf (bomber, classic-chibi)",
+  "version": "1.0.0",
+  "attachment": {
+    "socket": "WAIST_SOCKET",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ]
+  },
+  "compatibility": {
+    "headScalable": false,
+    "referenceHead": {
+      "width": 40,
+      "height": 42,
+      "depth": 34
+    },
+    "referenceBody": {
+      "height": 22.5,
+      "shoulderWidth": 23.5,
+      "torsoWidth": 20,
+      "armLength": 21.5,
+      "legLength": 30
+    },
+    "selector": "scarf|top:bomber|classic-chibi",
+    "conflicts": []
+  },
+  "materials": [
+    {
+      "slot": "trim",
+      "name": "trim",
+      "colors": [
+        "#eee6d5"
+      ]
+    }
+  ]
+}

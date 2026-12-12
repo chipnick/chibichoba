@@ -1,0 +1,44 @@
+{
+  "id": "head-gentle-oval-plain",
+  "category": "Head",
+  "name": "Gentle Oval head",
+  "version": "1.0.0",
+  "attachment": {
+    "socket": "HAIR_SOCKET",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ]
+  },
+  "compatibility": {
+    "headScalable": false,
+    "referenceHead": {
+      "width": 39.5,
+      "height": 45,
+      "depth": 34
+    },
+    "referenceBody": {
+      "height": 22.5,
+      "shoulderWidth": 23.5,
+      "torsoWidth": 20,
+      "armLength": 21.5
+    },
+    "selector": "gentle-oval|plain",
+    "conflicts": []
+  },
+  "materials": [
+    {
+      "slot": "skin",
+      "name": "skin",
+      "colors": [
+        "#f3c9a6"
+      ]
+    }
+  ]
+}

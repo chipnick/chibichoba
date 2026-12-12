@@ -15,8 +15,13 @@ export function ellipsoid(
   radii: number[],
   q: Quality = "preview",
   deform?: (p: T.Vector3) => void,
+  segments?: [number, number],
 ) {
-  const g = new T.SphereGeometry(1, detail(q), detail(q));
+  const g = new T.SphereGeometry(
+    1,
+    segments?.[0] ?? detail(q),
+    segments?.[1] ?? detail(q),
+  );
   const a = g.attributes.position;
   const v = new T.Vector3();
   for (let i = 0; i < a.count; i++) {

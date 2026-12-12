@@ -19,16 +19,22 @@ export const componentSchema = z.object({
     "Bottoms",
     "Shoes",
     "Accessories",
+    "Extras",
     "Base",
   ]),
   name: z.string().min(1),
   version: z.string().regex(/^\d+\.\d+\.\d+$/),
   thumbnail: z.union([safeUrl, z.literal("live")]),
-  preview: z.object({ url: safeUrl, sha256: sha }),
+  preview: z.object({
+    url: safeUrl,
+    sha256: sha,
+    /** Light GLB for card thumbnails (~10 % of the triangles). */
+    lod: z.object({ url: safeUrl, sha256: sha }).optional(),
+  }),
   production: z.object({
     url: safeUrl,
     sha256: sha,
-    format: z.literal("chibi-mesh-v1"),
+    format: z.enum(["chibi-mesh-v1", "chibi-mesh-v2"]),
     validated: z.boolean(),
     report: z.object({
       triangles: z.number(),
@@ -59,6 +65,8 @@ export const componentSchema = z.object({
       shoulderWidth: z.number().positive(),
       torsoWidth: z.number().positive(),
       armLength: z.number().positive(),
+      // Kit bottoms and footwear (engine 8) also depend on the leg length.
+      legLength: z.number().positive().optional(),
     }),
     selector: z.string(),
     conflicts: z.array(z.string()).default([]),
@@ -88,5 +96,6 @@ export type ComponentCategory =
   | "Bottoms"
   | "Shoes"
   | "Accessories"
+  | "Extras"
   | "Base";
 export type ComponentAsset = z.infer<typeof componentSchema>;

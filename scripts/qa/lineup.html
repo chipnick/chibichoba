@@ -1,0 +1,156 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Figurine QA lineup</title>
+    <style>
+      body {
+        margin: 0;
+        background: #eeede5;
+        font: 13px sans-serif;
+        color: #3d4a36;
+      }
+      canvas {
+        display: block;
+        max-width: 100vw;
+        max-height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="sheet"></canvas>
+    <script type="module">
+      // QA contact sheet: renders real generator output (no GLB cache) for
+      // every preset in a group, from several angles, with optional x-ray of
+      // intersections. Usage: ?set=hair|tops|bottoms|shoes|acc|looks&view=front,34,side,back&crop=head|full
+      import * as T from "three";
+      import { defaults } from "/src/types/config.ts";
+      import { generateCharacter } from "/src/geometry/assembly/index.ts";
+      import { colorSlot, slotColor } from "/src/preview/model.ts";
+      import { levels } from "/src/geometry/body/index.ts";
+      import { catalog } from "/src/presets/catalog.ts";
+      const q = new URLSearchParams(location.search);
+      const set = q.get("set") ?? "hair";
+      const views = (q.get("view") ?? "front,34,side,back").split(",");
+      const crop =
+        q.get("crop") ?? (set === "hair" || set === "acc" ? "head" : "full");
+      const size = Number(q.get("size") ?? 260);
+      const groups = {
+        hair: "hair",
+        tops: "tops",
+        bottoms: "bottoms",
+        shoes: "shoes",
+        acc: "accessories",
+        extras: "extras",
+        looks: "looks",
+        face: "shape",
+        eyes: "eyes",
+      };
+      const from = Number(q.get("from") ?? 0),
+        count = Number(q.get("n") ?? 99);
+      const presets = catalog
+        .filter((p) => p.group === groups[set])
+        .slice(from, from + count);
+      const extra = q.get("hair");
+      const cols = views.length;
+      const sheet = document.getElementById("sheet"),
+        ctx = sheet.getContext("2d");
+      sheet.width = cols * size + 140;
+      sheet.height = presets.length * size;
+      ctx.fillStyle = "#eeede5";
+      ctx.fillRect(0, 0, sheet.width, sheet.height);
+      const r = new T.WebGLRenderer({
+        antialias: true,
+        preserveDrawingBuffer: true,
+      });
+      r.setSize(size, size);
+      const dirs = {
+        front: [0, -1, 0.08],
+        34: [0.62, -0.78, 0.18],
+        side: [1, 0, 0.06],
+        back: [0, 1, 0.08],
+        top: [0.2, -0.4, 1],
+        low: [0.5, -0.8, -0.25],
+      };
+      for (let i = 0; i < presets.length; i++) {
+        const c = structuredClone(defaults);
+        for (const [k, v] of Object.entries(presets[i].parameters))
+          if (k !== "componentIds") Object.assign(c[k], v);
+        if (extra) c.hair.style = extra;
+        if (q.get("top")) c.clothing.style = q.get("top");
+        if (q.get("acc")) c.accessories.style = q.get("acc");
+        if (q.get("bottom")) c.clothing.bottom = q.get("bottom");
+        if (q.get("shoes")) c.clothing.shoes = q.get("shoes");
+        if (q.get("face"))
+          Object.assign(
+            c.head,
+            catalog.find((p) => p.id === q.get("face")).parameters.head,
+          );
+        const parts = generateCharacter(c, "export");
+        if (q.get("hide"))
+          for (const h of q.get("hide").split(","))
+            parts.splice(
+              0,
+              parts.length,
+              ...parts.filter((p) => p.category !== h),
+            );
+        const scene = new T.Scene();
+        scene.background = new T.Color("#eeede5");
+        scene.add(new T.AmbientLight("#ffffff", 1.4));
+        scene.add(new T.HemisphereLight("#fff6e6", "#b6bfa8", 1.1));
+        const key = new T.DirectionalLight("#ffffff", 3.2);
+        key.position.set(-60, -100, 130);
+        scene.add(key);
+        const rim = new T.DirectionalLight("#ffffff", 1.8);
+        rim.position.set(80, 65, 90);
+        scene.add(rim);
+        for (const p of parts) {
+          if (p.operation === "subtract") continue;
+          const slot = p.materialSlot ?? colorSlot(p.name, p.category, c);
+          const m = new T.MeshStandardMaterial({
+            color: slot ? slotColor(slot, c) : p.color,
+            roughness: 0.7,
+          });
+          scene.add(new T.Mesh(p.geometry, m));
+        }
+        const l = levels(c);
+        const focus =
+          crop === "head"
+            ? [0, 0, l.headZ - 4]
+            : crop === "torso"
+              ? [0, 0, l.waist + 8]
+              : crop === "legs"
+                ? [0, 0, l.floor + 17]
+                : crop === "feet"
+                  ? [0, -2, l.floor + 4]
+                  : [0, 0, 48];
+        const half =
+          crop === "head"
+            ? 26
+            : crop === "torso"
+              ? 22
+              : crop === "legs"
+                ? 21
+                : crop === "feet"
+                  ? 11
+                  : 58;
+        const cam = new T.OrthographicCamera(-half, half, half, -half, 1, 800);
+        cam.up.set(0, 0, 1);
+        views.forEach((v, j) => {
+          const d = new T.Vector3(...dirs[v]).normalize();
+          cam.position.set(
+            focus[0] + d.x * 300,
+            focus[1] + d.y * 300,
+            focus[2] + d.z * 300,
+          );
+          cam.lookAt(...focus);
+          r.render(scene, cam);
+          ctx.drawImage(r.domElement, 140 + j * size, i * size);
+        });
+        ctx.fillStyle = "#3d4a36";
+        ctx.fillText(presets[i].name, 8, i * size + size / 2);
+        parts.forEach((p) => p.geometry.dispose());
+      }
+      document.title = "ready";
+    </script>
+  </body>
+</html>

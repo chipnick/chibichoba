@@ -1,16 +1,44 @@
 import { componentAssets } from "../assets/registry";
+import {
+  AssetMeta,
+  hairAssets,
+  topAssets,
+  bottomAssets,
+  shoeAssets,
+  accessoryAssets,
+  extraAssets,
+  companionAssets,
+  faceAsset,
+  baseAsset,
+} from "../assets/library";
 import { CharacterConfig, defaults, parseConfig } from "../types/config";
-export type Category = "Face" | "Hair" | "Outfit" | "Accessories" | "Base";
+import { faceShapes } from "./faceShapes";
+import { COMPANION_MIN_DIAMETER } from "../geometry/companion";
+import { palettes } from "./palettes";
+export type Category =
+  | "Face"
+  | "Hair"
+  | "Outfit"
+  | "Accessories"
+  | "Companion"
+  | "Base";
 export type PresetGroup =
   | "shape"
   | "eyes"
   | "expression"
+  | "brows"
+  | "nose"
+  | "cheeks"
+  | "marks"
+  | "figure"
   | "hair"
   | "looks"
   | "tops"
   | "bottoms"
   | "shoes"
   | "accessories"
+  | "extras"
+  | "companion"
   | "base";
 export type ConfigPatch = {
   [K in Exclude<keyof CharacterConfig, "version">]?: Partial<
@@ -29,6 +57,8 @@ export type CharacterPreset = {
   previewAdapter?: string;
   production: { generator: "sculpt-v2"; available: boolean };
   compatibleWith?: string[];
+  /** Asset metadata: recipe, version, socket, attachment points, fit tags, colour slots. */
+  asset?: AssetMeta;
 };
 export const categoryInfo: {
   id: Category;
@@ -44,6 +74,9 @@ export const categoryInfo: {
       { id: "shape", name: "Face shape" },
       { id: "eyes", name: "Eyes" },
       { id: "expression", name: "Expression" },
+      { id: "brows", name: "Brows" },
+      { id: "nose", name: "Nose" },
+      { id: "cheeks", name: "Cheeks" },
     ],
   },
   {
@@ -67,7 +100,16 @@ export const categoryInfo: {
     id: "Accessories",
     label: "The little details",
     description: "Sometimes one small thing says it all.",
-    groups: [{ id: "accessories", name: "Finishing touches" }],
+    groups: [
+      { id: "accessories", name: "Finishing touches" },
+      { id: "extras", name: "Something to carry" },
+    ],
+  },
+  {
+    id: "Companion",
+    label: "A little companion",
+    description: "Their pet, their favorite mug, the plant on their desk.",
+    groups: [{ id: "companion", name: "Companions" }],
   },
   {
     id: "Base",
@@ -99,61 +141,8 @@ const make = (
   production: { generator: "sculpt-v2", available: true },
 });
 export const catalog: CharacterPreset[] = [
-  make(
-    "soft-round",
-    "Face",
-    "shape",
-    "Soft Round",
-    "Full cheeks & a gentle chin",
-    {
-      head: {
-        width: 46,
-        height: 44,
-        jawWidth: 0.94,
-        cheekFullness: 0.8,
-        chinRoundness: 0.8,
-      },
-    },
-  ),
-  make(
-    "classic-chibi",
-    "Face",
-    "shape",
-    "Classic Chibi",
-    "Our signature little face",
-    { head: { ...defaults.head } },
-  ),
-  make(
-    "heart-shaped",
-    "Face",
-    "shape",
-    "Heart-Shaped",
-    "A sweet tapered silhouette",
-    {
-      head: {
-        width: 44,
-        height: 46,
-        jawWidth: 0.67,
-        cheekFullness: 0.35,
-        chinRoundness: 0.4,
-      },
-    },
-  ),
-  make(
-    "gentle-oval",
-    "Face",
-    "shape",
-    "Gentle Oval",
-    "Soft, slightly longer lines",
-    {
-      head: {
-        width: 39,
-        height: 48,
-        jawWidth: 0.9,
-        cheekFullness: 0.3,
-        chinRoundness: 0.7,
-      },
-    },
+  ...faceShapes.map((s) =>
+    make(s.id, "Face", "shape", s.name, s.description, { head: { ...s.head } }),
   ),
   ...(
     [
@@ -162,6 +151,14 @@ export const catalog: CharacterPreset[] = [
       ["sleepy", "Sleepy", "sleepy"],
       ["happy", "Happy", "happy"],
       ["anime", "Anime", "anime"],
+      ["wink", "Wink", "wink"],
+      ["almond", "Almond", "almond"],
+      ["dot", "Bright Dots", "dot"],
+      ["drowsy", "Drowsy", "drowsy"],
+      ["wide", "Wide-Eyed", "wide"],
+      ["cat", "Cat Eyes", "cat"],
+      ["lashes", "Lashes", "lashes"],
+      ["hearts", "Heart Eyes", "hearts"],
     ] as const
   ).map(([id, name, eyeStyle]) =>
     make("eyes-" + id, "Face", "eyes", name, "A different kind of twinkle", {
@@ -175,6 +172,14 @@ export const catalog: CharacterPreset[] = [
       ["neutral", "Neutral"],
       ["surprised", "Surprised"],
       ["shy", "Shy"],
+      ["tongue", "Cheeky"],
+      ["cat", "Kitty"],
+      ["smirk", "Smirk"],
+      ["pout", "Pout"],
+      ["grin", "Grin"],
+      ["fang", "Fang"],
+      ["small", "Tiny Mouth"],
+      ["wavy", "Wobbly"],
     ] as const
   ).map(([mouthStyle, name]) =>
     make(
@@ -188,15 +193,101 @@ export const catalog: CharacterPreset[] = [
   ),
   ...(
     [
-      ["short straight", "Short Straight", "Neat, soft-edged fringe"],
-      ["short messy", "Short Messy", "A little perfectly imperfect"],
-      ["short wavy", "Soft Waves", "Layered waves reaching the shoulders"],
-      ["side parted", "Side Part", "A sweeping fringe and tucked sides"],
-      ["curly", "Curly", "Sculpted, springy texture"],
-      ["bob", "Bob Cut", "A rounded, chin-length frame"],
-      ["long straight", "Long Straight", "A smooth, flowing silhouette"],
-      ["ponytail", "Ponytail", "Swept back, full of character"],
-      ["layered", "Layered", "Softly shaped, piece by piece"],
+      ["soft", "Soft Brows"],
+      ["straight", "Straight Brows"],
+      ["arched", "Arched Brows"],
+      ["thick", "Bold Brows"],
+      ["worried", "Worried Brows"],
+      ["angry", "Fierce Brows"],
+      ["thin", "Thin Brows"],
+      ["raised", "Raised Brows"],
+    ] as const
+  ).map(([browStyle, name]) =>
+    make("brows-" + browStyle, "Face", "brows", name, "Every look starts here", {
+      face: { browStyle },
+    }),
+  ),
+  ...(
+    [
+      ["button", "Button Nose"],
+      ["rounded", "Round Nose"],
+      ["sculpted", "Sculpted Nose"],
+      ["tiny", "Tiny Nose"],
+      ["pointed", "Pointed Nose"],
+      ["wide", "Wide Nose"],
+      ["snub", "Snub Nose"],
+      ["triangle", "Triangle Nose"],
+    ] as const
+  ).map(([noseStyle, name]) =>
+    make("nose-" + noseStyle, "Face", "nose", name, "A little detail that matters", {
+      face: { noseStyle },
+    }),
+  ),
+  ...(
+    [
+      ["blush", "Soft Blush"],
+      ["none", "Clear Cheeks"],
+      ["freckles", "Freckles"],
+      ["rosy freckles", "Rosy Freckles"],
+    ] as const
+  ).map(([cheeks, name]) =>
+    make("cheeks-" + cheeks.replace(" ", "-"), "Face", "cheeks", name, "A touch of warmth", {
+      face: { cheeks },
+    }),
+  ),
+  ...(
+    [
+      ["classic", "Classic", "Our signature proportions", { height: 22.5, shoulderWidth: 23.5, torsoWidth: 20, armLength: 21.5, legLength: 30 }],
+      ["man", "Grown-up Man", "Broad shoulders, longer legs", { height: 26, shoulderWidth: 27, torsoWidth: 22.5, armLength: 22.5, legLength: 35 }],
+      ["woman", "Grown-up Woman", "Slim shoulders, a long stride", { height: 23.5, shoulderWidth: 21, torsoWidth: 17.5, armLength: 20.5, legLength: 33 }],
+      ["sturdy", "Sturdy", "Solid and cuddly", { height: 22, shoulderWidth: 26, torsoWidth: 23.5, armLength: 20, legLength: 26 }],
+      ["kid", "Kid", "A little shorter, a lot more energy", { height: 18.5, shoulderWidth: 21, torsoWidth: 17.5, armLength: 17.5, legLength: 20 }],
+      ["toddler", "Toddler", "Tiny and round", { height: 16.5, shoulderWidth: 20, torsoWidth: 16.5, armLength: 16, legLength: 14 }],
+    ] as const
+  ).map(([id, name, description, body]) => ({
+    ...make("figure-" + id, "Face", "figure", name, description, { body: { ...body } }),
+    thumbnail: "full" as const,
+  })),
+  ...(
+    [
+      ["none", "No Mark"],
+      ["mole", "Mole"],
+      ["beauty mark", "Beauty Mark"],
+      ["scar", "Scar"],
+      ["bandage", "Bandage"],
+      ["star sticker", "Star Sticker"],
+    ] as const
+  ).map(([mark, name]) =>
+    make("mark-" + mark.replace(" ", "-"), "Face", "marks", name, "A little detail with a story", {
+      face: { mark },
+    }),
+  ),
+  ...(
+    [
+      ["short straight", "Short Straight", "A neat, straight-cut fringe"],
+      ["short messy", "Short Messy", "Tousled tufts, perfectly imperfect"],
+      ["short wavy", "Soft Waves", "Shoulder-length waves, side-swept"],
+      ["side parted", "Side Part", "A deep part and a sweeping fringe"],
+      ["curly", "Curly", "A rounded cloud of springy curls"],
+      ["bob", "Bob Cut", "Blunt bangs, ends turned under"],
+      ["long straight", "Long Straight", "Curtain bangs, long sleek lengths"],
+      ["ponytail", "Ponytail", "Pulled back and tied, with soft bangs"],
+      ["layered", "Layered Medium", "Choppy tiers that frame the face"],
+      ["buzz cut", "Buzz Cut", "Close-cropped, clean and easy"],
+      ["undercut", "Undercut", "Short sides, a lifted swept-back top"],
+      ["afro", "Afro", "A big, round cloud of coils"],
+      ["top bun", "Top Bun", "Gathered up into one happy bun"],
+      ["space buns", "Space Buns", "Two playful buns and soft bangs"],
+      ["twin tails", "Twin Tails", "High pigtails that swing and bounce"],
+      ["two braids", "Two Braids", "Center part and two long plaits"],
+      ["wolf cut", "Wolf Cut", "Shaggy crown, longer at the nape"],
+      ["long wavy", "Long Waves", "Long, loose waves with a center part"],
+      ["pixie", "Pixie Cut", "Short and light, a long swept fringe"],
+      ["high ponytail", "High Ponytail", "Pulled up high and swinging"],
+      ["shoulder curls", "Shoulder Curls", "Springy curls down to the shoulders"],
+      ["locs", "Locs", "Rope locs, swept back from the face"],
+      ["slicked back", "Slicked Back", "Combed back with a soft lift"],
+      ["half up", "Half-Up Bun", "Long and loose, the top tied in a little bun"],
     ] as const
   ).map(([style, name, description]) =>
     make("hair-" + style, "Hair", "hair", name, description, {
@@ -295,6 +386,17 @@ export const catalog: CharacterPreset[] = [
       ["jacket", "Casual Jacket"],
       ["sweater", "Soft Sweater"],
       ["shirt", "Formal Shirt"],
+      ["long-sleeve tee", "Long-Sleeve Tee"],
+      ["polo", "Polo Shirt"],
+      ["tank top", "Tank Top"],
+      ["cardigan", "Cosy Cardigan"],
+      ["bomber", "Bomber Jacket"],
+      ["denim jacket", "Denim Jacket"],
+      ["vest", "Puffer Vest"],
+      ["turtleneck", "Turtleneck"],
+      ["zip hoodie", "Zip Hoodie"],
+      ["peacoat", "Peacoat"],
+      ["puff blouse", "Puff Blouse"],
     ] as const
   ).map(([style, name]) =>
     make(
@@ -312,6 +414,14 @@ export const catalog: CharacterPreset[] = [
       ["pants", "Casual Pants"],
       ["shorts", "Shorts"],
       ["skirt", "Pleated Skirt"],
+      ["cargo", "Cargo Pants"],
+      ["wide-leg", "Wide-Leg Trousers"],
+      ["joggers", "Comfy Joggers"],
+      ["leggings", "Soft Leggings"],
+      ["denim shorts", "Denim Shorts"],
+      ["mini skirt", "Mini Skirt"],
+      ["palazzo", "Palazzo Pants"],
+      ["bermuda", "Bermuda Shorts"],
     ] as const
   ).map(([bottom, name]) =>
     make(
@@ -328,6 +438,12 @@ export const catalog: CharacterPreset[] = [
       ["sneakers", "Classic Sneakers"],
       ["boots", "Ankle Boots"],
       ["casual", "Casual Shoes"],
+      ["high-tops", "High-Top Sneakers"],
+      ["slip-ons", "Easy Slip-Ons"],
+      ["rain boots", "Rain Boots"],
+      ["platform", "Platform Sneakers"],
+      ["flats", "Ballet Flats"],
+      ["cowboy", "Cowboy Boots"],
     ] as const
   ).map(([shoes, name]) =>
     make("shoe-" + shoes, "Outfit", "shoes", name, "A perfect finishing pair", {
@@ -341,6 +457,10 @@ export const catalog: CharacterPreset[] = [
       ["round glasses", "Round Glasses"],
       ["hat", "Soft Beanie"],
       ["beard", "Short Beard"],
+      ["cap", "Baseball Cap"],
+      ["sunglasses", "Sunglasses"],
+      ["bucket hat", "Bucket Hat"],
+      ["beret", "Beret"],
     ] as const
   ).map(([style, name]) =>
     make(
@@ -352,6 +472,50 @@ export const catalog: CharacterPreset[] = [
       { accessories: { style, glasses: false } },
     ),
   ),
+  ...(
+    [
+      ["none", "Hands Free", "Nothing to carry today"],
+      ["scarf", "Cosy Scarf", "Wrapped twice, tails tucked in front"],
+      ["backpack", "Little Backpack", "Ready for an adventure"],
+      ["crossbody bag", "Crossbody Bag", "A small bag on a long strap"],
+    ] as const
+  ).map(([extra, name, description]) => ({
+    ...make("extra-" + extra, "Accessories", "extras", name, description, {
+      accessories: { extra },
+    }),
+    // Body accessories need the whole outfit in the thumbnail.
+    thumbnail: "outfit" as const,
+  })),
+  ...(
+    [
+      ["none", "Just Them", "No companion on the base"],
+      ["cat", "Kitty", "A curled-tail cat, sitting pretty"],
+      ["puppy", "Puppy", "Floppy ears, waggy tail"],
+      ["bunny", "Bunny", "Long ears and a cotton tail"],
+      ["teddy", "Teddy Bear", "A well-loved bear"],
+      ["plant", "Potted Plant", "A plump little succulent"],
+      ["books", "Book Stack", "Three favorite reads"],
+      ["mug", "Coffee Mug", "A big mug, a little heart"],
+      ["ball", "Football", "For the one who never misses a match"],
+    ] as const
+  ).map(([kind, name, description]) => ({
+    ...make(
+      "companion-" + kind,
+      "Companion",
+      "companion",
+      name,
+      description,
+      kind === "none"
+        ? { companion: { kind } }
+        : // A companion needs room beside the shoes: the base widens.
+          {
+            companion: { kind },
+            base: { diameter: COMPANION_MIN_DIAMETER },
+          },
+    ),
+    thumbnail: "full" as const,
+    selectedWhen: (c: CharacterConfig) => c.companion.kind === kind,
+  })),
   make(
     "base-round",
     "Base",
@@ -380,6 +544,30 @@ export const catalog: CharacterPreset[] = [
     selectedWhen: (c: CharacterConfig) => Boolean(c.base.text.trim()),
   },
 ];
+// Attach asset metadata from the library to every built-in preset.
+for (const p of catalog) {
+  const v = p.parameters;
+  p.asset =
+    p.group === "hair" && v.hair?.style
+      ? hairAssets[v.hair.style]
+      : p.group === "tops" && v.clothing?.style
+        ? topAssets[v.clothing.style]
+        : p.group === "bottoms" && v.clothing?.bottom
+          ? bottomAssets[v.clothing.bottom]
+          : p.group === "shoes" && v.clothing?.shoes
+            ? shoeAssets[v.clothing.shoes]
+            : p.group === "accessories" && v.accessories?.style
+              ? accessoryAssets[v.accessories.style]
+              : p.group === "extras" && v.accessories?.extra
+                ? extraAssets[v.accessories.extra]
+              : p.group === "companion" && v.companion?.kind
+                ? companionAssets[v.companion.kind]
+              : p.group === "base"
+                ? baseAsset
+                : p.category === "Face"
+                  ? faceAsset
+                  : undefined;
+}
 for (const asset of componentAssets) {
   if (asset.preset && !catalog.some((p) => p.id === asset.preset!.id)) {
     const groups: Record<
@@ -462,6 +650,9 @@ export function applyPreset(config: CharacterConfig, preset: CharacterPreset) {
     shape: ["Head"],
     eyes: ["Face"],
     expression: ["Face"],
+    brows: ["Face"],
+    nose: ["Face"],
+    cheeks: ["Face"],
     accessories: ["Accessories"],
     base: ["Base"],
   };
@@ -501,6 +692,9 @@ export function presetSelected(c: CharacterConfig, p: CharacterPreset) {
     shape: ["Head"],
     eyes: ["Face"],
     expression: ["Face"],
+    brows: ["Face"],
+    nose: ["Face"],
+    cheeks: ["Face"],
     accessories: ["Accessories"],
     base: ["Base"],
   };
@@ -528,57 +722,7 @@ export function selectedName(c: CharacterConfig, group: PresetGroup) {
     (group === "looks" ? "Your own combination" : "Personalized")
   );
 }
-export const palettes = {
-  hair: [
-    ["Espresso", "#49342e"],
-    ["Ink", "#29282d"],
-    ["Chestnut", "#80543b"],
-    ["Honey", "#c1945f"],
-    ["Silver", "#b5b4b1"],
-    ["Rose", "#ad7f80"],
-  ],
-  eyes: [
-    ["Cocoa", "#45352d"],
-    ["Hazel", "#82704c"],
-    ["Ocean", "#607c88"],
-    ["Forest", "#687a5d"],
-    ["Midnight", "#30353c"],
-  ],
-  skin: [
-    ["Porcelain", "#f7dcc3"],
-    ["Warm peach", "#f3c9a6"],
-    ["Golden", "#d6a57d"],
-    ["Caramel", "#ad7858"],
-    ["Deep warm", "#77513f"],
-  ],
-  fabric: [
-    ["Sage", "#82927d"],
-    ["Clay", "#c2856b"],
-    ["Dusk", "#7e869e"],
-    ["Rosewood", "#ba9d9d"],
-    ["Oat", "#ece2d1"],
-    ["Charcoal", "#414850"],
-  ],
-  bottoms: [
-    ["Denim", "#526479"],
-    ["Moss", "#7b8071"],
-    ["Sand", "#b8a18b"],
-    ["Charcoal", "#414850"],
-  ],
-  shoes: [
-    ["Cream", "#f4eddc"],
-    ["Cocoa", "#765c4f"],
-    ["Ink", "#514740"],
-    ["Sage", "#82927d"],
-  ],
-  base: [
-    ["Sandstone", "#d8cbb6"],
-    ["Chalk", "#eee7d9"],
-    ["Sage", "#a6af99"],
-    ["Rose", "#c9aea4"],
-    ["Slate", "#7e8585"],
-  ],
-};
+export { palettes };
 export function randomCuratedConfig() {
   let c = structuredClone(defaults);
   for (const group of [
@@ -586,6 +730,8 @@ export function randomCuratedConfig() {
     "shape",
     "eyes",
     "expression",
+    "brows",
+    "cheeks",
     "looks",
     "accessories",
   ] as const) {

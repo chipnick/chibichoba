@@ -1,25 +1,36 @@
-# Engine 3.0.0 verification — 2026-11-13
+# Engine 5.0.0 verification — 2026-11-14
 
-- **99 tests pass** across 4 files: geometry, printing, all catalog presets, asset correspondence, checksum rejection, binary container validation, compatibility, explicit component selection, material-only updates and rejecting missing preview components without a stock-model substitution.
-- All **14 shipped components** were independently Boolean-validated during asset build. Every GLB is checked against its production mesh bounds after the same attachment transform.
-- All **48 catalog entries** have a complete-character print regression against the baseline configuration. Endpoint numeric configurations and negative validation cases are retained.
-- `npm run build` passes TypeScript and Vite. Upstream annotation/Node-branch externalization and bundle-size warnings are nonfatal. Asset files are copied into `dist/components/` by Vite.
-- `npm run assets:import -- public/components/hair-bob.glb examples/component-descriptor.json --dry-run` passed: one connected production solid.
-- Browser component-backed worker preparation and real binary STL download both passed. The browser-downloaded file was imported independently by Bambu; see `examples/browser-bambu-import.txt`.
-- Full artist-component registration was exercised: an imported GLB became a visual card and passed full-character production validation, then the temporary duplicate was removed.
-- Bambu Studio 02.08.02.61 imported the newly exported default STL and reports **manifold = yes**, **number_of_parts = 1**. See raw output in `examples/bambu-import.txt`.
+Engine 5 reproportioned the figure. See [asset-pipeline.md §9](asset-pipeline.md#9-engine-5-proportions).
 
-| Default model measurement       |     Result |
-| ------------------------------- | ---------: |
-| Width                           |  52.674 mm |
-| Depth                           |  52.001 mm |
-| Height                          |  96.181 mm |
-| Triangles                       |     47,356 |
-| Connected bodies                |          1 |
-| Invalid/degenerate faces        |          0 |
-| Open edges / orientation errors |          0 |
-| Volume                          | 63.132 cm³ |
+- **113 tests pass across 5 files**:
+  - geometry, printing and asset tests;
+  - all 47 catalog presets' print mappings, each one watertight solid;
+  - the `fit.test.ts` clipping audit (all face shapes × hairstyles, eyes, tops, bottoms, shoes, accessories);
+  - eight high-risk combinations.
+- Reference values that changed on purpose:
+  - The eye-coverage fit test now measures at the real eye line. Eyes sit at `EYE_LINE` (−3 design mm), scaled by `HEAD_SCALE`, instead of at the head centre.
+  - The jacket collar probes the whole collar thickness against the broader chibi jaw.
+- `scripts/qa/proportions.html` (default figure):
 
-The supplied reference has 581,120 triangles and two parts according to Bambu. It is a visual benchmark, not reused model data. The original STL remains unchanged. See `docs/reference/analysis.json` and [asset pipeline documentation](asset-pipeline.md).
+| Measurement                   |        Target |    Result |
+| ----------------------------- | ------------: | --------: |
+| Head + hair / standing height |       30–33 % |    32.1 % |
+| Figure height in heads        |         3–3.3 |      3.12 |
+| Torso (hem → neck)            |         ~25 % |    26.3 % |
+| Legs (floor → hem)            |         ~40 % |    40.9 % |
+| Foot length / head width      |       55–60 % |      58 % |
+| Base                          | round, 4–5 mm | Ø46 × 4.5 |
 
-Digital topology checks do not certify local wall thickness, overhang support, strength or a physical print. No physical test print was performed. GLB/production bounds correspondence does not replace artistic review of a newly imported component or exact-combination Boolean validation.
+| Default model (`scripts/qa/print-report.ts`) |     Result |
+| -------------------------------------------- | ---------: |
+| Width × depth                                | 46 × 46 mm |
+| Height (with plinth)                         |   91.67 mm |
+| Triangles                                    |     64,876 |
+| Connected bodies / open edges                |      1 / 0 |
+| Volume                                       |  35.00 cm³ |
+
+- Visual QA in the browser:
+  - all 9 hairstyles and 5 tops (`lineup.html`): long styles drape on the shoulders, no visible cut-through;
+  - 4 face shapes and 5 eye styles, in colour and unpainted (`proportions.html?mono`).
+
+Not yet done for engine 5: a slicer import of an engine-5 STL and a physical test print. Digital topology checks do not certify wall thickness, overhang support or strength.

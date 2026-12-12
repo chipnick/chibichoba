@@ -1,0 +1,45 @@
+{
+  "id": "extra-scarf-long-sleeve-tee-gentle-oval",
+  "category": "Extras",
+  "name": "scarf (long-sleeve tee, gentle-oval)",
+  "version": "1.0.0",
+  "attachment": {
+    "socket": "WAIST_SOCKET",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ]
+  },
+  "compatibility": {
+    "headScalable": false,
+    "referenceHead": {
+      "width": 39.5,
+      "height": 45,
+      "depth": 34
+    },
+    "referenceBody": {
+      "height": 22.5,
+      "shoulderWidth": 23.5,
+      "torsoWidth": 20,
+      "armLength": 21.5,
+      "legLength": 30
+    },
+    "selector": "scarf|top:long-sleeve tee|gentle-oval",
+    "conflicts": []
+  },
+  "materials": [
+    {
+      "slot": "trim",
+      "name": "trim",
+      "colors": [
+        "#eee6d5"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "bottom-skirt-tucked",
+  "category": "Bottoms",
+  "name": "skirt (tucked)",
+  "version": "1.0.0",
+  "attachment": {
+    "socket": "WAIST_SOCKET",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ]
+  },
+  "compatibility": {
+    "headScalable": false,
+    "referenceHead": {
+      "width": 40,
+      "height": 42,
+      "depth": 34
+    },
+    "referenceBody": {
+      "height": 22.5,
+      "shoulderWidth": 23.5,
+      "torsoWidth": 20,
+      "armLength": 21.5,
+      "legLength": 30
+    },
+    "selector": "skirt|tucked",
+    "conflicts": []
+  },
+  "materials": [
+    {
+      "slot": "#f1ece2",
+      "name": "fixed #f1ece2",
+      "colors": [
+        "#f1ece2"
+      ]
+    },
+    {
+      "slot": "bottom",
+      "name": "bottom",
+      "colors": [
+        "#526479"
+      ]
+    },
+    {
+      "slot": "#b99b63",
+      "name": "fixed #b99b63",
+      "colors": [
+        "#b99b63"
+      ]
+    },
+    {
+      "slot": "bottomHem",
+      "name": "bottomHem",
+      "colors": [
+        "#8b9096"
+      ]
+    }
+  ]
+}

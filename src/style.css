@@ -172,7 +172,7 @@ a {
 }
 .workshop {
   display: grid;
-  grid-template-columns: 350px minmax(300px, 1fr) 295px;
+  grid-template-columns: 430px minmax(300px, 1fr) 295px;
   margin: 0 26px;
   border: 1px solid #dcdfd2;
   border-radius: 12px;
@@ -181,48 +181,18 @@ a {
   min-height: 780px;
 }
 .customize-panel {
-  display: flex;
-  flex-direction: column;
+  position: relative;
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
   border-right: 1px solid #dce0d2;
   min-width: 0;
-}
-.category-nav {
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid #e2e6d9;
-  padding: 0 15px;
-  height: 65px;
-  flex-shrink: 0;
-  gap: 3px;
-}
-.category-nav button {
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: transparent;
-  font-size: 10px;
-  padding: 12px 7px 10px;
-  color: #8b957e;
-  white-space: nowrap;
-}
-.category-nav button span {
-  display: block;
-  font-size: 8px;
-  color: #a0a991;
-  letter-spacing: 1px;
-  margin-bottom: 5px;
-}
-.category-nav button.active {
-  border-bottom-color: #496243;
-  color: #3f5939;
-  font-weight: 650;
-}
-.category-nav button.active span {
-  color: #718b61;
+  min-height: 780px;
 }
 .picker-content {
-  padding: 25px 22px 20px;
+  padding: 25px 22px 24px;
   overflow-y: auto;
-  max-height: 660px;
+  flex: 1;
+  min-height: 0;
   scrollbar-width: thin;
   scrollbar-color: #ccd5bf transparent;
 }
@@ -240,29 +210,10 @@ a {
   line-height: 1.7;
   margin: 0 0 19px;
 }
-.group-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin: 0 0 17px;
-}
-.group-tabs button {
-  border: 1px solid #e0e5d6;
-  border-radius: 20px;
-  background: transparent;
-  font-size: 9px;
-  padding: 7px 11px;
-  color: #88957b;
-}
-.group-tabs button.active {
-  background: #eaf0e2;
-  border-color: #d3ddc6;
-  color: #4c653f;
-}
 .preset-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 10px;
 }
 .preset-card {
   position: relative;
@@ -827,14 +778,11 @@ footer > span > span {
 }
 @media (min-width: 1600px) {
   .workshop {
-    grid-template-columns: 380px minmax(500px, 1fr) 320px;
+    grid-template-columns: 470px minmax(500px, 1fr) 320px;
     min-height: 850px;
   }
   .character-stage {
     min-height: 850px;
-  }
-  .picker-content {
-    max-height: 730px;
   }
   .preset-grid {
     gap: 18px 15px;
@@ -842,7 +790,7 @@ footer > span > span {
 }
 @media (max-width: 1240px) {
   .workshop {
-    grid-template-columns: 310px minmax(280px, 1fr);
+    grid-template-columns: 400px minmax(280px, 1fr);
   }
   .design-summary {
     grid-column: 1/-1;
@@ -878,9 +826,6 @@ footer > span > span {
   }
   .character-stage {
     min-height: 750px;
-  }
-  .picker-content {
-    max-height: 635px;
   }
   .header-note {
     display: none;
@@ -999,22 +944,6 @@ footer > span > span {
   .customize-panel {
     border-right: 0;
   }
-  .category-nav {
-    height: 62px;
-    position: sticky;
-    top: 0;
-    background: #fdfdf8;
-    z-index: 5;
-    overflow-x: auto;
-    padding: 0 17px;
-    gap: 10px;
-    justify-content: space-between;
-  }
-  .category-nav button {
-    font-size: 11px;
-    padding-left: 6px;
-    padding-right: 6px;
-  }
   .picker-content {
     max-height: none;
     padding: 24px 20px 20px;
@@ -1117,10 +1046,6 @@ footer > span > span {
     font-size: 7px;
     line-height: 1.7;
   }
-  .group-tabs button {
-    padding: 9px 13px;
-    font-size: 10px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1185,9 +1110,6 @@ footer > span > span {
 .preset-name {
   font-size: 12px;
 }
-.category-nav button {
-  font-size: 11px;
-}
 .selected-options > div {
   font-size: 11px;
 }
@@ -1227,4 +1149,332 @@ footer > span > span {
 .stage-bottom > p {
   font-size: 9px;
   color: #839772;
+}
+
+.fit-notes {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #7c8a72;
+}
+.fit-notes li::before {
+  content: "✓ ";
+  color: #5d7a50;
+}
+
+/* ---- Guided steps (engine 9) ------------------------------------------- */
+.step-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 7px;
+  border-right: 1px solid #e2e6d9;
+  background: #f8f9f1;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.step-rail button {
+  border: 0;
+  background: transparent;
+  border-radius: 10px;
+  padding: 9px 2px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: #87937a;
+  font-size: 10px;
+  line-height: 1.15;
+}
+.step-rail button.active {
+  background: #eaf0e2;
+  color: #3f5939;
+  font-weight: 650;
+}
+.step-icon {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #fdfdf8;
+  border: 1px solid #e2e6d9;
+}
+.step-rail button.active .step-icon {
+  background: #fffef7;
+  border-color: #c3d2b4;
+  box-shadow: 0 2px 8px #4a63421f;
+  color: #496642;
+}
+.step-number {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #e6eadc;
+  color: #6f7f62;
+  font-size: 9px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.step-rail button.visited .step-number {
+  background: #cfdcc0;
+  color: #3f5939;
+}
+.step-rail button.active .step-number {
+  background: #496642;
+  color: #f9f9eb;
+}
+/* Fills the row (the summary may make it taller) and scrolls inside. */
+.step-body {
+  position: absolute;
+  inset: 0 0 0 78px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.step-section {
+  border-top: 1px solid #e2e7d8;
+  padding-top: 15px;
+  margin-top: 19px;
+}
+.step-section h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 13px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4b6141;
+}
+.section-number {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 700;
+  color: #5f7d4f;
+  background: #eaf0e2;
+  border-radius: 5px;
+  padding: 3px 6px;
+  font-variant-numeric: tabular-nums;
+}
+.section-title small {
+  font-weight: 400;
+  color: #a1ac92;
+  font-size: 10px;
+}
+.section-value {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 450;
+  color: #8e9c7f;
+  text-align: right;
+  max-width: 48%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.step-section .nameplate-input {
+  margin-top: 0;
+  font-size: 11px;
+}
+.step-section .nameplate-input small {
+  font-size: 9px;
+}
+.step-section.is-blocked {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.step-note {
+  background: #f6f1e6;
+  border: 1px solid #eadfc8;
+  color: #87694a;
+  border-radius: 8px;
+  padding: 11px 12px;
+  font-size: 11px;
+  line-height: 1.55;
+  margin: 0 0 6px;
+}
+.choice-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.choice-row.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.choice-card {
+  text-align: left;
+  border: 1px solid #dfe5d4;
+  background: #fbfcf6;
+  border-radius: 9px;
+  padding: 11px 11px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #56694a;
+}
+.choice-card b {
+  font-size: 12px;
+  font-weight: 600;
+}
+.choice-card span {
+  font-size: 10px;
+  color: #8f9c81;
+  line-height: 1.4;
+}
+.choice-card.selected {
+  border-color: #627e50;
+  background: #eef3e6;
+  box-shadow: inset 0 0 0 1px #627e50;
+}
+.swatches > .auto-swatch {
+  width: auto;
+  height: 27px;
+  padding: 0 11px;
+  border-radius: 14px;
+  outline: 0;
+  border: 1px dashed #b5c3a6;
+  background: transparent;
+  font-size: 10px;
+  color: #66795a;
+}
+.swatches > .auto-swatch.selected {
+  border: 1.5px solid #5d7850;
+  background: #eef3e6;
+}
+.design-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.design-chips button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #e0e5d6;
+  border-radius: 20px;
+  background: transparent;
+  font-size: 11px;
+  padding: 6px 12px 6px 7px;
+  color: #6d7c60;
+}
+.design-chips button.active {
+  background: #eaf0e2;
+  border-color: #b5c6a3;
+  color: #3f5939;
+  font-weight: 600;
+}
+.design-dot {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #e7b7b0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  line-height: 1;
+  color: #fff7f2;
+}
+.design-classic {
+  box-shadow:
+    inset 0 0 0 2px #fdf3f1,
+    inset 0 0 0 3px #b98a83;
+}
+.design-confetti {
+  background:
+    radial-gradient(circle at 30% 30%, #fff7f2 0 1.6px, transparent 2px),
+    radial-gradient(circle at 68% 62%, #b97f77 0 1.6px, transparent 2px),
+    radial-gradient(circle at 38% 74%, #fff7f2 0 1.4px, transparent 1.8px),
+    #e7b7b0;
+}
+.design-stars::after {
+  content: "★";
+}
+.design-hearts::after {
+  content: "♥";
+}
+.design-stripes {
+  background: repeating-linear-gradient(45deg, #e7b7b0 0 3px, #f6dbd6 3px 6px);
+}
+.step-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid #e2e6d9;
+  background: #fdfdf8;
+}
+.icon-button {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  border: 1px dashed #cad5bc;
+  background: #f5f8ed;
+  color: #6a7d58;
+  font-size: 18px;
+}
+.step-footer .text-button {
+  flex-shrink: 0;
+  padding: 10px 6px;
+}
+.step-footer .next-button {
+  width: auto;
+  flex: 1;
+  gap: 12px;
+  padding: 12px 14px;
+}
+@media (min-width: 1600px) {
+  .customize-panel {
+    min-height: 850px;
+  }
+}
+@media (max-width: 1240px) {
+  .customize-panel {
+    min-height: 750px;
+  }
+}
+@media (max-width: 760px) {
+  .customize-panel {
+    display: block;
+    min-height: 0;
+  }
+  .step-rail {
+    flex-direction: row;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid #e2e6d9;
+    padding: 10px 10px 8px;
+    gap: 4px;
+  }
+  .step-rail button {
+    flex: 0 0 64px;
+  }
+  .step-body {
+    position: static;
+  }
+  .preset-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 10px;
+  }
+  .step-footer {
+    position: sticky;
+    bottom: 78px;
+    z-index: 6;
+  }
+  .choice-row.three {
+    grid-template-columns: 1fr;
+  }
 }

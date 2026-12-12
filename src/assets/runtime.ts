@@ -1,5 +1,6 @@
 import * as T from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { CharacterConfig } from "../types/config";
 import { generateCharacter, disposeParts } from "../geometry/assembly";
 import { levels } from "../geometry/body";
@@ -10,7 +11,8 @@ import {
   componentCategories,
 } from "./registry";
 import { ComponentAsset } from "./schema";
-import { decodeMeshParts } from "./codec";
+import { decodeProduction } from "./codec";
+import { crownOfParts, generateLoop } from "../geometry/keychain";
 export type AssetResolver = (url: string) => Promise<ArrayBuffer>;
 export const defaultAssetResolver: AssetResolver = async (url) => {
   if (!/^\/components\/[a-z0-9-]+\.(glb|meshbin|webp)$/.test(url))
@@ -82,8 +84,19 @@ export function assetTransform(asset: ComponentAsset, c: CharacterConfig) {
     scale,
   );
 }
+/**
+ * Whether a recipe part is replaced by one of the selected components: every
+ * part of the component's category, except the nameplate text, which stays
+ * procedural on a kit plinth (engine 8).
+ */
+export function replacedByAsset(p: { name: string; category: string }, assets: ComponentAsset[]) {
+  if (p.category === "Base" && p.name === "Nameplate") return false;
+  return assets.some((a) => a.category === p.category);
+}
 export function selectedAssets(c: CharacterConfig) {
   return componentCategories
+    // A keychain has no plinth (engine 9).
+    .filter((category) => !(c.keychain.enabled && category === "Base"))
     .map((category) => componentFor(c, category))
     .filter((a): a is ComponentAsset => !!a && componentCompatible(a, c));
 }
@@ -92,20 +105,13 @@ export async function productionCharacter(
   q: Quality = "export",
   resolver: AssetResolver = defaultAssetResolver,
 ) {
-  const assets = selectedAssets(c),
-    replaced = new Set(assets.map((a) => a.category));
+  const assets = selectedAssets(c);
   const parts = generateCharacter(c, q);
-  const keep = parts.filter(
-    (p) => !replaced.has(p.category as (typeof assets)[number]["category"]),
-  );
-  disposeParts(
-    parts.filter((p) =>
-      replaced.has(p.category as (typeof assets)[number]["category"]),
-    ),
-  );
+  const keep = parts.filter((p) => !replacedByAsset(p, assets));
+  disposeParts(parts.filter((p) => replacedByAsset(p, assets)));
   try {
     for (const a of assets) {
-      const decoded = decodeMeshParts(
+      const decoded = await decodeProduction(
         await assetBytes(a.production.url, a.production.sha256, resolver),
       );
       const matrix = assetTransform(a, c);
@@ -114,23 +120,35 @@ export async function productionCharacter(
         keep.push(p);
       }
     }
+    if (c.keychain.enabled) {
+      // The loop goes on the finished crown (kit hair, a bun, a hat).
+      const crown = crownOfParts(keep);
+      if (!crown) throw Error("The keychain loop found no crown to sit on.");
+      keep.push(...generateLoop(crown, q));
+    }
     return keep;
   } catch (error) {
     disposeParts(keep);
     throw error;
   }
 }
+/** GLTFLoader that understands EXT_meshopt_compression and KHR_mesh_quantization. */
+export function componentLoader() {
+  return new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+}
+/**
+ * Preview mesh of a component. `lod` selects the light thumbnail GLB when the
+ * component ships one; the full preview GLB is used otherwise.
+ */
 export async function loadPreviewComponent(
   asset: ComponentAsset,
   c: CharacterConfig,
   resolver: AssetResolver = defaultAssetResolver,
+  lod = false,
 ) {
-  const bytes = await assetBytes(
-    asset.preview.url,
-    asset.preview.sha256,
-    resolver,
-  );
-  const gltf = await new GLTFLoader().parseAsync(bytes, "");
+  const file = (lod && asset.preview.lod) || asset.preview;
+  const bytes = await assetBytes(file.url, file.sha256, resolver);
+  const gltf = await componentLoader().parseAsync(bytes, "");
   const object = new T.Group();
   object.add(gltf.scene);
   object.applyMatrix4(assetTransform(asset, c));

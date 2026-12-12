@@ -37,7 +37,7 @@ export const presets: {
         style: "jacket",
         primaryColor: "#7c85a8",
       },
-      accessories: { glasses: true, style: "round glasses" },
+      accessories: { glasses: true, style: "round glasses", extra: "none" },
     },
   },
 ];

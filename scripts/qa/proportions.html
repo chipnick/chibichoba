@@ -1,0 +1,169 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Figurine proportions</title>
+    <style>
+      body {
+        margin: 0;
+        background: #eeede5;
+        font: 12px sans-serif;
+        color: #3d4a36;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: auto;
+      }
+      pre {
+        margin: 4px 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="sheet"></canvas>
+    <pre id="report"></pre>
+    <script type="module">
+      // Proportion check against the reference statuette: renders real
+      // generator output in several views and draws the landmark heights
+      // (floor, top hem, collar/chin, crown, hair top) with their share of
+      // the standing height (base excluded).
+      // Usage: ?ids=preset-a,preset-b&view=front,34,side&crop=full|head|torso|feet&size=600
+      import * as T from "three";
+      import { defaults } from "/src/types/config.ts";
+      import { generateCharacter } from "/src/geometry/assembly/index.ts";
+      import { colorSlot, slotColor } from "/src/preview/model.ts";
+      import { levels } from "/src/geometry/body/index.ts";
+      import { bodyFrame } from "/src/geometry/anatomy/body.ts";
+      import { HEAD_SCALE } from "/src/geometry/anatomy/head.ts";
+      import { catalog, applyPreset } from "/src/presets/catalog.ts";
+      const q = new URLSearchParams(location.search);
+      const views = (q.get("view") ?? "front,34,side").split(",");
+      const crop = q.get("crop") ?? "full";
+      const size = Number(q.get("size") ?? 600);
+      const ids = (q.get("ids") ?? "").split(",").filter(Boolean);
+      let c = structuredClone(defaults);
+      for (const id of ids)
+        c = applyPreset(
+          c,
+          catalog.find((p) => p.id === id),
+        );
+      const parts = generateCharacter(c, "export");
+      const dirs = {
+        front: [0, -1, 0],
+        34: [0.62, -0.78, 0.12],
+        side: [1, 0, 0],
+        back: [0, 1, 0],
+        top: [0, -0.2, 1],
+      };
+      const sheet = document.getElementById("sheet"),
+        ctx = sheet.getContext("2d");
+      sheet.width = views.length * size;
+      sheet.height = size;
+      const r = new T.WebGLRenderer({
+        antialias: true,
+        preserveDrawingBuffer: true,
+      });
+      r.setPixelRatio(1);
+      r.setSize(size, size);
+      const scene = new T.Scene();
+      scene.background = new T.Color("#eeede5");
+      scene.add(new T.AmbientLight("#ffffff", 1.2));
+      scene.add(new T.HemisphereLight("#fff6e6", "#b6bfa8", 1.0));
+      const key = new T.DirectionalLight("#ffffff", 3.2);
+      key.position.set(-60, -100, 130);
+      scene.add(key);
+      const rim = new T.DirectionalLight("#ffffff", 1.6);
+      rim.position.set(80, 65, 90);
+      scene.add(rim);
+      const mono = q.get("mono") !== null;
+      for (const p of parts) {
+        if (p.operation === "subtract") continue;
+        const slot = p.materialSlot ?? colorSlot(p.name, p.category, c);
+        const m = new T.MeshStandardMaterial({
+          color: mono ? "#b9ae9f" : slot ? slotColor(slot, c) : p.color,
+          roughness: 0.7,
+        });
+        scene.add(new T.Mesh(p.geometry, m));
+      }
+      const box = new T.Box3();
+      for (const p of parts)
+        if (p.operation !== "subtract") {
+          p.geometry.computeBoundingBox();
+          box.union(p.geometry.boundingBox);
+        }
+      const l = levels(c),
+        f = bodyFrame(c);
+      const top = box.max.z,
+        floor = l.floor,
+        H = top - floor;
+      const hem = l.waist + f.hemZ,
+        chin = l.headZ - (c.head.height / 2) * HEAD_SCALE * 0.96;
+      const headW = c.head.width * HEAD_SCALE;
+      const marks = [
+        ["hair top", top],
+        ["crown", l.headZ + (c.head.height / 2) * HEAD_SCALE],
+        ["chin", chin],
+        ["neck / collar", l.neck],
+        ["top hem", hem],
+        ["floor", floor],
+      ];
+      const focus =
+        crop === "head"
+          ? new T.Vector3(0, 0, l.headZ)
+          : crop === "feet"
+            ? new T.Vector3(0, -3, floor + 5)
+            : crop === "torso"
+              ? new T.Vector3(0, 0, l.waist + 8)
+              : new T.Vector3(0, 0, (box.min.z + top) / 2);
+      const half =
+        crop === "head"
+          ? 20
+          : crop === "feet"
+            ? 14
+            : crop === "torso"
+              ? 20
+              : H / 2 + 6;
+      const cam = new T.OrthographicCamera(-half, half, half, -half, 1, 800);
+      cam.up.set(0, 0, 1);
+      views.forEach((v, j) => {
+        const d = new T.Vector3(...dirs[v]).normalize();
+        cam.position.copy(focus).addScaledVector(d, 300);
+        cam.lookAt(focus);
+        r.render(scene, cam);
+        ctx.drawImage(r.domElement, j * size, 0);
+        if (crop !== "full") return;
+        ctx.strokeStyle = "rgba(160,60,40,.55)";
+        ctx.fillStyle = "#7a3a2a";
+        for (const [name, z] of marks) {
+          const y = size / 2 - ((z - focus.z) / half) * (size / 2);
+          ctx.beginPath();
+          ctx.moveTo(j * size, y);
+          ctx.lineTo(j * size + size, y);
+          ctx.stroke();
+          if (j === 0)
+            ctx.fillText(
+              `${name} ${((100 * (z - floor)) / H).toFixed(0)}%`,
+              4,
+              y - 3,
+            );
+        }
+      });
+      const pct = (a, b) => ((100 * (a - b)) / H).toFixed(1) + "%";
+      const feet = parts
+        .filter((p) => /Shoe last|Boot last/.test(p.name))
+        .map((p) => {
+          p.geometry.computeBoundingBox();
+          return p.geometry.boundingBox.max.y - p.geometry.boundingBox.min.y;
+        });
+      document.getElementById("report").textContent = [
+        `standing height ${H.toFixed(1)} mm (+ base ${floor} mm = ${top.toFixed(1)} mm); width ${(box.max.x - box.min.x).toFixed(1)} mm`,
+        `head+hair (chin->top) ${pct(top, chin)} | ${(H / (top - chin)).toFixed(2)} heads tall`,
+        `torso (hem->neck) ${pct(l.neck, hem)} | legs (floor->hem) ${pct(hem, floor)}`,
+        `head width ${headW.toFixed(1)} mm, shoulder core ${c.body.shoulderWidth} mm, foot ${feet.map((x) => x.toFixed(1)).join("/")} mm = ${((100 * feet[0]) / headW).toFixed(0)}% of head width`,
+        `base ${c.base.style} ${c.base.diameter} x ${c.base.height} mm`,
+      ].join("\n");
+      parts.forEach((p) => p.geometry.dispose());
+      document.title = "ready";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+{
+  "id": "bottom-bermuda-tucked",
+  "category": "Bottoms",
+  "name": "bermuda (tucked)",
+  "version": "1.0.0",
+  "attachment": {
+    "socket": "WAIST_SOCKET",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ]
+  },
+  "compatibility": {
+    "headScalable": false,
+    "referenceHead": {
+      "width": 40,
+      "height": 42,
+      "depth": 34
+    },
+    "referenceBody": {
+      "height": 22.5,
+      "shoulderWidth": 23.5,
+      "torsoWidth": 20,
+      "armLength": 21.5,
+      "legLength": 30
+    },
+    "selector": "bermuda|tucked",
+    "conflicts": []
+  },
+  "materials": [
+    {
+      "slot": "bottom",
+      "name": "bottom",
+      "colors": [
+        "#526479"
+      ]
+    },
+    {
+      "slot": "shoes",
+      "name": "shoes",
+      "colors": [
+        "#f4eddc"
+      ]
+    },
+    {
+      "slot": "#c8ad72",
+      "name": "fixed #c8ad72",
+      "colors": [
+        "#c8ad72"
+      ]
+    },
+    {
+      "slot": "#f1ece2",
+      "name": "fixed #f1ece2",
+      "colors": [
+        "#f1ece2"
+      ]
+    },
+    {
+      "slot": "bottomHem",
+      "name": "bottomHem",
+      "colors": [
+        "#8b9096"
+      ]
+    }
+  ]
+}

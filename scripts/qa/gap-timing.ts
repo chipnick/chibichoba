@@ -1,0 +1,16 @@
+import { defaults } from "../../src/types/config";
+import { productionCharacter } from "../../src/assets/runtime";
+import { splitByColor } from "../../src/printing/exporters/parts";
+const c = structuredClone(defaults);
+let t = Date.now();
+const lap = (m: string) => (console.log(m, Date.now() - t, "ms"), (t = Date.now()));
+const raw = await productionCharacter(c, "export");
+lap("raw");
+const a = await splitByColor(c, raw);
+lap("split");
+const b = await splitByColor(c, raw, undefined, (m) => console.log(" ", m), 0.15);
+lap("gap split");
+console.log(a.parts.length, b.parts.length, a.totalVolume, b.totalVolume);
+const A = new Map(a.parts.map((p) => [p.id, p.volume]));
+for (const p of b.parts) A.delete(p.id);
+console.log("dropped", [...A]);

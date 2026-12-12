@@ -1,0 +1,45 @@
+{
+  "id": "acc-beard-soft-round-clean",
+  "category": "Accessories",
+  "name": "beard (soft-round, clean)",
+  "version": "1.0.0",
+  "attachment": {
+    "socket": "HAIR_SOCKET",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ]
+  },
+  "compatibility": {
+    "headScalable": false,
+    "referenceHead": {
+      "width": 46,
+      "height": 44,
+      "depth": 34
+    },
+    "referenceBody": {
+      "height": 22.5,
+      "shoulderWidth": 23.5,
+      "torsoWidth": 20,
+      "armLength": 21.5,
+      "legLength": 30
+    },
+    "selector": "beard|soft-round|clean",
+    "conflicts": []
+  },
+  "materials": [
+    {
+      "slot": "hair",
+      "name": "hair",
+      "colors": [
+        "#49342e"
+      ]
+    }
+  ]
+}

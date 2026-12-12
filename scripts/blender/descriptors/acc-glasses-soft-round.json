@@ -1,0 +1,45 @@
+{
+  "id": "acc-glasses-soft-round",
+  "category": "Accessories",
+  "name": "glasses (soft-round)",
+  "version": "1.0.0",
+  "attachment": {
+    "socket": "HAIR_SOCKET",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ]
+  },
+  "compatibility": {
+    "headScalable": false,
+    "referenceHead": {
+      "width": 46,
+      "height": 44,
+      "depth": 34
+    },
+    "referenceBody": {
+      "height": 22.5,
+      "shoulderWidth": 23.5,
+      "torsoWidth": 20,
+      "armLength": 21.5,
+      "legLength": 30
+    },
+    "selector": "glasses|soft-round",
+    "conflicts": []
+  },
+  "materials": [
+    {
+      "slot": "#4a403a",
+      "name": "fixed #4a403a",
+      "colors": [
+        "#4a403a"
+      ]
+    }
+  ]
+}

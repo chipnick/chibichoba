@@ -1,0 +1,45 @@
+{
+  "id": "extra-scarf-polo-soft-round",
+  "category": "Extras",
+  "name": "scarf (polo, soft-round)",
+  "version": "1.0.0",
+  "attachment": {
+    "socket": "WAIST_SOCKET",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ]
+  },
+  "compatibility": {
+    "headScalable": false,
+    "referenceHead": {
+      "width": 46,
+      "height": 44,
+      "depth": 34
+    },
+    "referenceBody": {
+      "height": 22.5,
+      "shoulderWidth": 23.5,
+      "torsoWidth": 20,
+      "armLength": 21.5,
+      "legLength": 30
+    },
+    "selector": "scarf|top:polo|soft-round",
+    "conflicts": []
+  },
+  "materials": [
+    {
+      "slot": "trim",
+      "name": "trim",
+      "colors": [
+        "#eee6d5"
+      ]
+    }
+  ]
+}

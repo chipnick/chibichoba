@@ -4,7 +4,7 @@ For current sculpted assets, use the [component import and build workflow](asset
 
 ## Hair
 
-Implement `HairPlugin` from `src/geometry/hair/index.ts`. It receives `{config, z, q}`, where `z` is the head center in millimeters. Return `Part[]` with baked, consistently wound, closed geometries. Use `ellipsoid()` for embedded anchors and `lock()` for closed curved tapered sweeps. The `q` argument controls tessellation, not dimensions or silhouette.
+Implement `HairPlugin` from `src/geometry/hair/index.ts`. It receives `{config, z, q, fit}` in head design space: `z` is the head centre (0) and dimensions are the unscaled configuration millimetres. `generateHair` then scales the result by `HEAD_SCALE` and places it on the figure (engine 5). Return `Part[]` with baked, consistently wound, closed geometries. Use `ellipsoid()` for embedded anchors and `lock()` for closed curved tapered sweeps. The `q` argument controls tessellation, not dimensions or silhouette.
 
 Register with `registerHairstyle('your style', generator)`. Add the name to the Zod `hair.style` enum and the editor selector. Add a regression preset and an integration print test. Existing style plugins use the complete head dimensions so changing a head cannot leave a fixed-size hair asset behind.
 

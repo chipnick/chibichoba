@@ -14,15 +14,25 @@ import {
 import { generateClothing } from "../clothing";
 import { generateBase, nameplateMetrics } from "../base";
 import { generateAccessories } from "../accessories";
+import { generateCarry } from "../accessories/carry";
+import { generateGear, gearErrors } from "../gear";
+import { generateCompanion, COMPANION_MIN_DIAMETER } from "../companion";
 import { Part, Quality } from "../primitives/solids";
 import { assetCompatibilityErrors } from "../../assets/registry";
-export const ENGINE_VERSION = "3.0.0";
+import { hairAssets } from "../../assets/library";
+export const ENGINE_VERSION = "5.0.0";
 export function validateCompatibility(c: CharacterConfig) {
-  const errors: string[] = assetCompatibilityErrors(c);
+  const errors: string[] = [...assetCompatibilityErrors(c), ...gearErrors(c)];
   if (c.face.eyeSpacing / 2 + c.face.eyeSize > c.head.width / 2 - 1)
     errors.push("Eyes exceed the head width. Reduce eye spacing or size.");
+  // A keychain has no plinth: nothing below depends on it.
+  if (c.keychain.enabled) return errors;
   if (c.base.diameter < c.body.shoulderWidth + 12)
     errors.push("Base is too narrow for this shoulder width.");
+  if (c.companion.kind !== "none" && c.base.diameter < COMPANION_MIN_DIAMETER)
+    errors.push(
+      `A companion needs a base of at least ${COMPANION_MIN_DIAMETER} mm. Choose the companion again to widen it.`,
+    );
   if (c.base.text.trim()) {
     const text = nameplateMetrics(c.base);
     if (text.height < 2.6 || text.estimatedStroke < 0.4)
@@ -40,7 +50,13 @@ export function generateCharacter(
     z = levels(c).headZ;
   const p = { config: c, q };
   return [
-    ...generateHead({ head: c.head, z, skin: c.face.skinColor, q }),
+    ...generateHead({
+      head: c.head,
+      z,
+      skin: c.face.skinColor,
+      q,
+      ears: hairAssets[c.hair.style].tags.includes("ears"),
+    }),
     ...generateFace({ ...p, z }),
     ...generateHair({ ...p, z }),
     ...generateTorso(p),
@@ -50,7 +66,11 @@ export function generateCharacter(
     ...generateShoes(p),
     ...generateClothing(p),
     ...generateAccessories({ ...p, z }),
-    ...generateBase({ base: c.base, q }),
+    ...generateCarry(p),
+    ...generateGear({ config: c, q }),
+    ...generateCompanion(c, q),
+    // A keychain hangs from its crown loop: no plinth.
+    ...(c.keychain.enabled ? [] : generateBase({ base: c.base, q })),
   ];
 }
 export function getAttachments(c: CharacterConfig) {

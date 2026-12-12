@@ -1,17 +1,12 @@
+import { PriceBar, FigureTabs, ResumeDialog } from "../components/commerce/CommerceBar";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Viewport } from "../components/viewport/Viewport";
-import { PresetCard } from "../components/editor/PresetCard";
+import { StepPanel } from "../components/editor/StepPanel";
+import { PartsExport } from "../components/editor/PartsExport";
+import { steps } from "../presets/steps";
 import { useCharacter } from "../store";
-import { parseConfig, serializeConfig, CharacterConfig } from "../types/config";
-import {
-  catalog,
-  categoryInfo,
-  Category,
-  PresetGroup,
-  applyPreset,
-  selectedName,
-  palettes,
-} from "../presets/catalog";
+import { parseConfig, serializeConfig } from "../types/config";
+import { selectedName } from "../presets/catalog";
 import {
   generateCharacter,
   bounds,
@@ -20,6 +15,8 @@ import {
   ENGINE_VERSION,
 } from "../geometry/assembly";
 import { usePrintPreparation } from "../printing/usePrintPreparation";
+import { fitNotes } from "../assets/library";
+import { geometrySignature } from "../preview/model";
 function download(data: BlobPart, name: string, type: string) {
   const url = URL.createObjectURL(new Blob([data], { type }));
   const a = document.createElement("a");
@@ -28,53 +25,10 @@ function download(data: BlobPart, name: string, type: string) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-function Swatches({
-  title,
-  colors,
-  value,
-  onChange,
-}: {
-  title: string;
-  colors: string[][];
-  value: string;
-  onChange: (color: string) => void;
-}) {
-  return (
-    <div className="swatch-section">
-      <div className="swatch-heading">
-        <span>{title}</span>
-        <span>{colors.find(([, v]) => v === value)?.[0] ?? "Custom"}</span>
-      </div>
-      <div className="swatches">
-        {colors.map(([name, color]) => (
-          <button
-            key={color}
-            title={name}
-            aria-label={`${title}: ${name}`}
-            aria-pressed={value === color}
-            className={value === color ? "selected" : ""}
-            style={{ backgroundColor: color }}
-            onClick={() => onChange(color)}
-          />
-        ))}
-        <label className="custom-color" title="Choose a custom color">
-          <span>＋</span>
-          <input
-            aria-label={"Custom " + title.toLowerCase()}
-            type="color"
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-          />
-        </label>
-      </div>
-    </div>
-  );
-}
 export default function App() {
   const store = useCharacter(),
     c = store.config;
-  const [category, setCategory] = useState<Category>("Hair"),
-    [group, setGroup] = useState<PresetGroup>("hair"),
+  const [stepIndex, setStepIndex] = useState(0),
     [view, setView] = useState("Studio"),
     [cameraReset, setCameraReset] = useState(0),
     [name, setName] = useState(
@@ -82,18 +36,33 @@ export default function App() {
     ),
     [notice, setNotice] = useState(""),
     [review, setReview] = useState(false),
-    [production, setProduction] = useState(false);
+    [production, setProduction] = useState(false),
+    [glossy, setGlossy] = useState(
+      () => localStorage.getItem("chibi-gloss") !== "matte",
+    ),
+    [sheet, setSheet] = useState(false),
+    [tour, setTour] = useState(
+      () => localStorage.getItem("chibi-tour") !== "done",
+    ),
+    [tourStep, setTourStep] = useState(0),
+    [hint, setHint] = useState(true);
   const file = useRef<HTMLInputElement>(null),
     dialog = useRef<HTMLDialogElement>(null);
   const print = usePrintPreparation(c);
-  const info = categoryInfo.find((v) => v.id === category)!;
+  // Colors, the gift box and keychain hardware never change the size: only
+  // rebuild when the geometry does (typing a name on the box stays smooth).
+  const signature = geometrySignature(c);
   const dimensions = useMemo(() => {
     const p = generateCharacter(c);
     const result = bounds(p);
     disposeParts(p);
     return result;
-  }, [c]);
+  }, [signature]);
   const compatibility = validateCompatibility(c);
+  useEffect(() => {
+    localStorage.setItem("chibi-gloss", glossy ? "gloss" : "matte");
+    window.dispatchEvent(new Event("chibi-finish"));
+  }, [glossy]);
   useEffect(() => {
     localStorage.setItem("chibi-name", name);
   }, [name]);
@@ -103,10 +72,11 @@ export default function App() {
       dialog.current?.focus();
     } else dialog.current?.close();
   }, [review]);
-  function chooseCategory(id: Category) {
-    setCategory(id);
-    setGroup(categoryInfo.find((v) => v.id === id)!.groups[0].id);
+  function openReview() {
+    setReview(true);
+    print.prepare();
   }
+  const step = steps[stepIndex];
   function saveDesign() {
     download(
       JSON.stringify(
@@ -132,6 +102,25 @@ export default function App() {
     ["Bottoms", selectedName(c, "bottoms")],
     ["Shoes", selectedName(c, "shoes")],
     ["Details", selectedName(c, "accessories")],
+    ["Carry", selectedName(c, "extras")],
+    [
+      "Companion",
+      c.keychain.enabled ? "—" : selectedName(c, "companion"),
+    ],
+    [
+      "Format",
+      c.keychain.enabled
+        ? "Keychain · " + c.keychain.hardware
+        : selectedName(c, "base"),
+    ],
+    [
+      "Gift box",
+      c.giftBox.enabled
+        ? c.giftBox.design[0].toUpperCase() +
+          c.giftBox.design.slice(1) +
+          (c.giftBox.name.trim() ? ` · “${c.giftBox.name.trim()}”` : "")
+        : "Not added",
+    ],
   ];
   return (
     <div className="studio">
@@ -145,11 +134,34 @@ export default function App() {
         </a>
         <span className="header-note">A little you. A lot of heart.</span>
         <div className="header-actions">
-          <button onClick={() => file.current?.click()} className="text-button">
+          <div className="history header-history">
+            <button aria-label="Undo" disabled={!store.past.length} onClick={store.undo}>
+              ↶
+            </button>
+            <button aria-label="Redo" disabled={!store.future.length} onClick={store.redo}>
+              ↷
+            </button>
+          </div>
+          <button onClick={() => file.current?.click()} className="text-button desktop-only">
             Open design
           </button>
-          <button onClick={saveDesign} className="outline-button">
+          <button onClick={saveDesign} className="outline-button desktop-only">
             Save design <span>↗</span>
+          </button>
+          <button
+            className="header-icon mobile-only"
+            aria-label="Save design"
+            onClick={saveDesign}
+          >
+            ⤓
+          </button>
+          <button
+            className="header-icon mobile-only"
+            aria-label="Design details"
+            aria-expanded={sheet}
+            onClick={() => setSheet((v) => !v)}
+          >
+            ☰
           </button>
         </div>
       </header>
@@ -185,170 +197,42 @@ export default function App() {
           </div>
         </div>
       </div>
+      <PriceBar />
+      <ResumeDialog />
       <main className="workshop">
-        <aside className="customize-panel">
-          <nav className="category-nav" aria-label="Customization categories">
-            {categoryInfo.map((v, i) => (
-              <button
-                key={v.id}
-                className={category === v.id ? "active" : ""}
-                aria-pressed={category === v.id}
-                onClick={() => chooseCategory(v.id)}
-              >
-                <span>0{i + 1}</span>
-                {v.id}
-              </button>
-            ))}
-          </nav>
-          <div className="picker-content">
-            <div className="picker-heading">
-              <span className="eyebrow">
-                {category === "Hair"
-                  ? "A LITTLE SELF-EXPRESSION"
-                  : "MAKE IT FAMILIAR"}
-              </span>
-              <h2>{info.label}</h2>
-              <p>{info.description}</p>
-            </div>
-            {info.groups.length > 1 && (
-              <div className="group-tabs">
-                {info.groups.map((g) => (
-                  <button
-                    key={g.id}
-                    className={group === g.id ? "active" : ""}
-                    onClick={() => setGroup(g.id)}
-                  >
-                    {g.name}
-                  </button>
-                ))}
-              </div>
-            )}
-            <div className="preset-grid">
-              {catalog
-                .filter((p) => p.group === group)
-                .map((p) => (
-                  <PresetCard
-                    key={p.id}
-                    preset={p}
-                    config={c}
-                    onSelect={() => store.set(applyPreset(c, p))}
-                  />
-                ))}
-            </div>
-            {category === "Hair" && (
-              <Swatches
-                title="Hair color"
-                colors={palettes.hair}
-                value={c.hair.color}
-                onChange={(v) => store.patch("hair", "color", v)}
-              />
-            )}
-            {category === "Face" && (
-              <>
-                <Swatches
-                  title="Skin tone"
-                  colors={palettes.skin}
-                  value={c.face.skinColor}
-                  onChange={(v) => store.patch("face", "skinColor", v)}
-                />
-                {group === "eyes" && (
-                  <Swatches
-                    title="Eye color"
-                    colors={palettes.eyes}
-                    value={c.face.eyeColor}
-                    onChange={(v) => store.patch("face", "eyeColor", v)}
-                  />
-                )}
-              </>
-            )}
-            {category === "Outfit" && (
-              <>
-                <Swatches
-                  title={
-                    group === "shoes"
-                      ? "Shoe color"
-                      : group === "bottoms"
-                        ? "Bottoms color"
-                        : "Outfit color"
-                  }
-                  colors={
-                    group === "shoes"
-                      ? palettes.shoes
-                      : group === "bottoms"
-                        ? palettes.bottoms
-                        : palettes.fabric
-                  }
-                  value={
-                    group === "shoes"
-                      ? c.clothing.shoeColor
-                      : group === "bottoms"
-                        ? c.clothing.bottomColor
-                        : c.clothing.primaryColor
-                  }
-                  onChange={(v) =>
-                    store.patch(
-                      "clothing",
-                      group === "shoes"
-                        ? "shoeColor"
-                        : group === "bottoms"
-                          ? "bottomColor"
-                          : "primaryColor",
-                      v,
-                    )
-                  }
-                />
-                <Swatches
-                  title="Trim color"
-                  colors={palettes.fabric}
-                  value={c.clothing.secondaryColor}
-                  onChange={(v) => store.patch("clothing", "secondaryColor", v)}
-                />
-              </>
-            )}
-            {category === "Base" && (
-              <>
-                <label className="nameplate-input">
-                  A name, a nickname, a little message
-                  <input
-                    aria-label="Base nameplate"
-                    maxLength={10}
-                    value={c.base.text}
-                    placeholder="Their name…"
-                    onChange={(e) =>
-                      store.patch(
-                        "base",
-                        "text",
-                        e.target.value.replace(/[^A-Za-z0-9 .-]/g, ""),
-                      )
-                    }
-                  />
-                  <small>Up to 10 letters · A–Z, numbers, dots & hyphens</small>
-                </label>
-                <Swatches
-                  title="Base color"
-                  colors={palettes.base}
-                  value={c.base.color}
-                  onChange={(v) => store.patch("base", "color", v)}
-                />
-              </>
-            )}
-          </div>
-          <button className="surprise-button" onClick={store.randomize}>
-            <span>✧</span> Surprise me <span>A little happy accident ↗</span>
-          </button>
-        </aside>
+        <StepPanel
+          index={stepIndex}
+          onIndex={setStepIndex}
+          onFinish={openReview}
+        />
         <section
           className="character-stage"
           aria-label="Interactive character preview"
         >
-          <Viewport config={c} view={view} reset={cameraReset} />
+          <div
+            className="stage-touch"
+            onPointerDown={() => setHint(false)}
+          >
+          <Viewport
+            config={c}
+            view={view}
+            reset={cameraReset}
+            focus={step.focus}
+            showBox={step.id === "box" && c.giftBox.enabled}
+            glossy={glossy}
+          />
+          </div>
+          <FigureTabs />
           <div className="stage-caption">
             <span className="live-dot" />
-            YOUR ONE-OF-A-KIND LITTLE HUMAN
+            {stepIndex + 1} · {step.label.toUpperCase()} — YOUR ONE-OF-A-KIND
+            LITTLE HUMAN
           </div>
-          <div className="edition-tag">
-            THE EVERYDAY COLLECTION <span>EST. 2026</span>
-          </div>
+          {hint && (
+            <div className="gesture-hint" aria-hidden="true">
+              <span>☝</span> Drag to rotate · pinch to zoom
+            </div>
+          )}
           <div className="stage-bottom">
             <div className="view-controls">
               {["Studio", "Front", "Side", "Back"].map((v) => (
@@ -367,6 +251,14 @@ export default function App() {
               >
                 ⟲
               </button>
+              <button
+                className={"finish-toggle " + (glossy ? "active" : "")}
+                aria-pressed={glossy}
+                title="Preview finish: glossy resin or matte PLA"
+                onClick={() => setGlossy((v) => !v)}
+              >
+                {glossy ? "Gloss" : "Matte"}
+              </button>
             </div>
             <p>
               Drag to meet them from every angle <span>·</span> Pinch or scroll
@@ -374,7 +266,10 @@ export default function App() {
             </p>
           </div>
         </section>
-        <aside className="design-summary">
+        <aside className={"design-summary " + (sheet ? "is-open" : "")}>
+          <button className="sheet-close mobile-only" aria-label="Close details" onClick={() => setSheet(false)}>
+            ×
+          </button>
           <span className="eyebrow">YOUR LITTLE ORIGINAL</span>
           <div className="summary-heading">
             <h2>
@@ -411,12 +306,19 @@ export default function App() {
             <div>
               <b>Small enough to keep close.</b>
               <span>
-                Approx. {(dimensions.height / 10).toFixed(1)} cm tall, including
-                base
+                Approx. {(dimensions.height / 10).toFixed(1)} cm tall,{" "}
+                {c.keychain.enabled ? "without the loop" : "including base"}
               </span>
             </div>
           </div>
-          {c.base.text && (
+          {fitNotes(c).length > 0 && (
+            <ul className="fit-notes" aria-label="Automatic fitting">
+              {fitNotes(c).map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
+          )}
+          {c.base.text && !c.keychain.enabled && (
             <div className="personalized-note">
               A little nameplate: <b>“{c.base.text}”</b>
             </div>
@@ -429,10 +331,7 @@ export default function App() {
           <button
             className="primary-button review-button"
             disabled={compatibility.length > 0}
-            onClick={() => {
-              setReview(true);
-              print.prepare();
-            }}
+            onClick={openReview}
           >
             Review your little one <span>↗</span>
           </button>
@@ -529,10 +428,7 @@ export default function App() {
         <button
           className="primary-button"
           disabled={compatibility.length > 0}
-          onClick={() => {
-            setReview(true);
-            print.prepare();
-          }}
+          onClick={openReview}
         >
           Review design <span>↗</span>
         </button>
@@ -543,6 +439,45 @@ export default function App() {
           Thoughtfully made, right in your browser <span>✦</span> Chibi Studio
         </span>
       </footer>
+      {tour && (
+        <div className="tour" role="dialog" aria-label="Quick tour">
+          <div className="tour-card">
+            <div className="tour-top">
+              <span>{tourStep + 1} / 3</span>
+              <button
+                onClick={() => {
+                  localStorage.setItem("chibi-tour", "done");
+                  setTour(false);
+                }}
+              >
+                Skip
+              </button>
+            </div>
+            <b>{["Your figurine", "Pick, and see it at once", "Go step by step"][tourStep]}</b>
+            <p>
+              {
+                [
+                  "Drag with a finger to turn it around, pinch to zoom.",
+                  "Tap any card or color: it appears on the figurine immediately.",
+                  "Use Next at the bottom, or tap a step number. Gloss/Matte switches the finish.",
+                ][tourStep]
+              }
+            </p>
+            <button
+              className="primary-button"
+              onClick={() => {
+                if (tourStep < 2) setTourStep(tourStep + 1);
+                else {
+                  localStorage.setItem("chibi-tour", "done");
+                  setTour(false);
+                }
+              }}
+            >
+              {tourStep < 2 ? "Next" : "Got it"}
+            </button>
+          </div>
+        </div>
+      )}
       <dialog
         ref={dialog}
         className="review-dialog"
@@ -569,7 +504,19 @@ export default function App() {
             </div>
           ))}
         </dl>
-        {c.base.text && <p>Nameplate: {c.base.text}</p>}
+        {c.base.text && !c.keychain.enabled && <p>Nameplate: {c.base.text}</p>}
+        {c.keychain.enabled && (
+          <p>
+            Keychain: printed loop on the crown, {c.keychain.hardware} included.
+          </p>
+        )}
+        {c.giftBox.enabled && (
+          <p>
+            Gift box: {c.giftBox.design} design
+            {c.giftBox.name.trim() && <>, “{c.giftBox.name.trim()}”</>}
+            {c.giftBox.message.trim() && <> — “{c.giftBox.message.trim()}”</>}
+          </p>
+        )}
         <div className="review-check" role="status">
           {print.busy
             ? "Checking this design’s production fit…"
@@ -611,6 +558,7 @@ export default function App() {
         >
           Save order request <span>↓</span>
         </button>
+        <PartsExport config={c} title={name || "Chibi Studio figurine"} disabled={compatibility.length > 0} />
         {!print.busy && !print.report && (
           <button className="outline-button" onClick={print.prepare}>
             Try the production check again

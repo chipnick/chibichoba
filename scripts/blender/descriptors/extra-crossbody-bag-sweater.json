@@ -1,0 +1,59 @@
+{
+  "id": "extra-crossbody-bag-sweater",
+  "category": "Extras",
+  "name": "crossbody bag (sweater)",
+  "version": "1.0.0",
+  "attachment": {
+    "socket": "WAIST_SOCKET",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ]
+  },
+  "compatibility": {
+    "headScalable": false,
+    "referenceHead": {
+      "width": 40,
+      "height": 42,
+      "depth": 34
+    },
+    "referenceBody": {
+      "height": 22.5,
+      "shoulderWidth": 23.5,
+      "torsoWidth": 20,
+      "armLength": 21.5,
+      "legLength": 30
+    },
+    "selector": "crossbody bag|top:sweater",
+    "conflicts": []
+  },
+  "materials": [
+    {
+      "slot": "#7b5a43",
+      "name": "fixed #7b5a43",
+      "colors": [
+        "#7b5a43"
+      ]
+    },
+    {
+      "slot": "#6a4b37",
+      "name": "fixed #6a4b37",
+      "colors": [
+        "#6a4b37"
+      ]
+    },
+    {
+      "slot": "#c8ad72",
+      "name": "fixed #c8ad72",
+      "colors": [
+        "#c8ad72"
+      ]
+    }
+  ]
+}

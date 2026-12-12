@@ -90,10 +90,20 @@ it("updates colors without rebuilding customer preview geometry", async () => {
       o instanceof T.Mesh ? o.geometry.uuid : o.uuid,
     ),
   ).toEqual(before);
-  const hair = model.object.getObjectByName(
-    "Sculpted hair silhouette",
-  ) as T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>;
-  expect(hair.material.color.getHexString()).toBe("c1945f");
+  // The default figure wears kit hair (a GLB component): find it by its
+  // material slot, as the colour update does, not by a recipe part name.
+  const hair: T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>[] = [];
+  model.object.traverse((o) => {
+    if (
+      o instanceof T.Mesh &&
+      !Array.isArray(o.material) &&
+      (o.userData.materialSlot ?? o.material.name) === "hair"
+    )
+      hair.push(o);
+  });
+  expect(hair.length).toBeGreaterThan(0);
+  for (const mesh of hair)
+    expect(mesh.material.color.getHexString()).toBe("c1945f");
   model.dispose();
 });
 it("keeps the nameplate preset selected after personalizing its text", () => {

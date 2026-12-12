@@ -1,0 +1,51 @@
+{
+  "id": "sculpted-puff-blouse",
+  "category": "Clothing",
+  "name": "Puff Blouse (sculpted)",
+  "version": "1.0.0",
+  "attachment": {
+    "socket": "WAIST_SOCKET",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ]
+  },
+  "compatibility": {
+    "headScalable": false,
+    "referenceHead": {
+      "width": 40,
+      "height": 42,
+      "depth": 34
+    },
+    "referenceBody": {
+      "height": 22.5,
+      "shoulderWidth": 23.5,
+      "torsoWidth": 20,
+      "armLength": 21.5
+    },
+    "selector": "puff blouse",
+    "conflicts": []
+  },
+  "materials": [
+    {
+      "slot": "fabric",
+      "name": "fabric",
+      "colors": [
+        "#82927d"
+      ]
+    },
+    {
+      "slot": "trim",
+      "name": "trim",
+      "colors": [
+        "#eee6d5"
+      ]
+    }
+  ]
+}

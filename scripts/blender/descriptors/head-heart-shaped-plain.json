@@ -1,0 +1,44 @@
+{
+  "id": "head-heart-shaped-plain",
+  "category": "Head",
+  "name": "Heart-Shaped head",
+  "version": "1.0.0",
+  "attachment": {
+    "socket": "HAIR_SOCKET",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ]
+  },
+  "compatibility": {
+    "headScalable": false,
+    "referenceHead": {
+      "width": 44,
+      "height": 46,
+      "depth": 34
+    },
+    "referenceBody": {
+      "height": 22.5,
+      "shoulderWidth": 23.5,
+      "torsoWidth": 20,
+      "armLength": 21.5
+    },
+    "selector": "heart-shaped|plain",
+    "conflicts": []
+  },
+  "materials": [
+    {
+      "slot": "skin",
+      "name": "skin",
+      "colors": [
+        "#f3c9a6"
+      ]
+    }
+  ]
+}

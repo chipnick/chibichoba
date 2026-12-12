@@ -1,0 +1,59 @@
+{
+  "id": "bottom-shorts-loose",
+  "category": "Bottoms",
+  "name": "shorts (loose)",
+  "version": "1.0.1",
+  "attachment": {
+    "socket": "WAIST_SOCKET",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ]
+  },
+  "compatibility": {
+    "headScalable": false,
+    "referenceHead": {
+      "width": 40,
+      "height": 42,
+      "depth": 34
+    },
+    "referenceBody": {
+      "height": 22.5,
+      "shoulderWidth": 23.5,
+      "torsoWidth": 20,
+      "armLength": 21.5,
+      "legLength": 30
+    },
+    "selector": "shorts|loose",
+    "conflicts": []
+  },
+  "materials": [
+    {
+      "slot": "bottom",
+      "name": "bottom",
+      "colors": [
+        "#526479"
+      ]
+    },
+    {
+      "slot": "#f1ece2",
+      "name": "fixed #f1ece2",
+      "colors": [
+        "#f1ece2"
+      ]
+    },
+    {
+      "slot": "bottomHem",
+      "name": "bottomHem",
+      "colors": [
+        "#8b9096"
+      ]
+    }
+  ]
+}

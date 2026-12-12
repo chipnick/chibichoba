@@ -1,0 +1,12 @@
+import { writeFileSync } from "node:fs";
+import { defaults } from "../../src/types/config";
+import { buildDecalFiles, buildDecalZip } from "../../src/prints/export";
+import { textId } from "../../src/prints/library";
+const c = structuredClone(defaults);
+const base = { scale: 1, rotation: 0, offsetX: 0, offsetY: 0, tint: "#e8242b", accent: "#1f2a44", mirror: false };
+c.prints["torso-front"] = { ...base, assetId: "star-big", tint: "#ffd21f" };
+c.prints["chest-badge"] = { ...base, assetId: "badge-shield", tint: "#2f5fd0", accent: "#fbfbfb" };
+c.prints["torso-back"] = { ...base, assetId: textId(0, "ANNA 7") };
+const files = await buildDecalFiles(c, { mirror: true });
+writeFileSync("examples/decals/chibi-decals-example.zip", buildDecalZip(files));
+console.log(files.map((f) => f.name).join("\n"));

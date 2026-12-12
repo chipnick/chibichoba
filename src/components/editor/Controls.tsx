@@ -59,9 +59,9 @@ export function Controls({ category }: { category: string }) {
     <div className="controls">
       {category === "Head" && (
         <>
-          {slider("head", "width", "Width", 34, 48, 0.5, " mm")}
-          {slider("head", "height", "Height", 36, 48, 0.5, " mm")}
-          {slider("head", "depth", "Depth", 30, 42, 0.5, " mm")}
+          {slider("head", "width", "Width", 34, 48, 0.5)}
+          {slider("head", "height", "Height", 36, 48, 0.5)}
+          {slider("head", "depth", "Depth", 30, 42, 0.5)}
           {slider("head", "roundness", "Face roundness", 0, 1)}
           {slider("head", "cheekFullness", "Cheek fullness", 0, 1)}
           {slider("head", "jawWidth", "Jaw width", 0.65, 1, 0.01)}
@@ -148,11 +148,11 @@ export function Controls({ category }: { category: string }) {
       )}
       {category === "Body" && (
         <>
-          {slider("body", "height", "Torso height", 20, 29, 0.5, " mm")}
+          {slider("body", "height", "Torso height", 16, 29, 0.5, " mm")}
           {slider("body", "shoulderWidth", "Shoulders", 20, 28, 0.5, " mm")}
           {slider("body", "torsoWidth", "Torso width", 16, 24, 0.5, " mm")}
           {slider("body", "armLength", "Arm length", 16, 23, 0.5, " mm")}
-          {slider("body", "legLength", "Leg length", 13, 21, 0.5, " mm")}
+          {slider("body", "legLength", "Leg length", 13, 38, 0.5, " mm")}
         </>
       )}
       {category === "Accessories" && (

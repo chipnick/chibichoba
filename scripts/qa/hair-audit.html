@@ -38,7 +38,8 @@
         preserveDrawingBuffer: true,
       });
       r.setSize(400, 345);
-      const camera = new T.OrthographicCamera(-37, 37, 32, -32, 0.1, 500);
+      // Hair is generated at world scale (head design size x HEAD_SCALE).
+      const camera = new T.OrthographicCamera(-24, 24, 20.5, -20.5, 0.1, 500);
       camera.up.set(0, 0, 1);
       camera.position.set(65, -140, 18);
       camera.lookAt(0, 0, 0);

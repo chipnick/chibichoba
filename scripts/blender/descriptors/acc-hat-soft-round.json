@@ -1,0 +1,52 @@
+{
+  "id": "acc-hat-soft-round",
+  "category": "Accessories",
+  "name": "hat (soft-round)",
+  "version": "1.0.0",
+  "attachment": {
+    "socket": "HAIR_SOCKET",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ]
+  },
+  "compatibility": {
+    "headScalable": false,
+    "referenceHead": {
+      "width": 46,
+      "height": 44,
+      "depth": 34
+    },
+    "referenceBody": {
+      "height": 22.5,
+      "shoulderWidth": 23.5,
+      "torsoWidth": 20,
+      "armLength": 21.5,
+      "legLength": 30
+    },
+    "selector": "hat|soft-round",
+    "conflicts": []
+  },
+  "materials": [
+    {
+      "slot": "#bb896f",
+      "name": "fixed #bb896f",
+      "colors": [
+        "#bb896f"
+      ]
+    },
+    {
+      "slot": "#c99b80",
+      "name": "fixed #c99b80",
+      "colors": [
+        "#c99b80"
+      ]
+    }
+  ]
+}

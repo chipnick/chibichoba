@@ -1,0 +1,51 @@
+{
+  "id": "hair-layered-gentle-oval-plain",
+  "category": "Hair",
+  "name": "layered (gentle-oval, plain)",
+  "version": "1.1.0",
+  "attachment": {
+    "socket": "HAIR_SOCKET",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ]
+  },
+  "compatibility": {
+    "headScalable": false,
+    "referenceHead": {
+      "width": 39.5,
+      "height": 45,
+      "depth": 34
+    },
+    "referenceBody": {
+      "height": 22.5,
+      "shoulderWidth": 23.5,
+      "torsoWidth": 20,
+      "armLength": 21.5
+    },
+    "selector": "layered|gentle-oval|plain",
+    "conflicts": []
+  },
+  "materials": [
+    {
+      "slot": "hair",
+      "name": "hair",
+      "colors": [
+        "#49342e"
+      ]
+    },
+    {
+      "slot": "trim",
+      "name": "trim",
+      "colors": [
+        "#eee6d5"
+      ]
+    }
+  ]
+}
